@@ -1,6 +1,8 @@
 """Find and download NISAR GCOV scenes over an AOI from ASF.
 
-Needs an Earthdata Login token in EARTHDATA_TOKEN for downloads (search is public).
+Downloads need an Earthdata Login token. Either set EARTHDATA_TOKEN, or run behind a
+proxy that adds the "Authorization: Bearer" header itself (as the cloud environment
+does), in which case the token never enters this process. Search is public.
 """
 import json
 import os
@@ -41,9 +43,7 @@ def download(scenes: list[dict], out_dir: Path) -> list[Path]:
     import asf_search as asf
 
     token = os.environ.get("EARTHDATA_TOKEN")
-    if not token:
-        raise SystemExit("EARTHDATA_TOKEN is not set: create a token at urs.earthdata.nasa.gov")
-    session = asf.ASFSession().auth_with_token(token)
+    session = asf.ASFSession().auth_with_token(token) if token else asf.ASFSession()
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = []
     for s in scenes:
