@@ -10,6 +10,10 @@
     <header>
       <div class="brand">PelaNode <span>NISAR</span></div>
       <h1 id="title">The Delta that shrinks and refills</h1>
+      <div class="views" role="group" aria-label="Map layer">
+        <button id="v-water" aria-pressed="true">Water classes</button>
+        <button id="v-radar" aria-pressed="false">Raw radar (HH)</button>
+      </div>
       <select id="aoi" aria-label="Study area"></select>
     </header>
     <main>
@@ -33,7 +37,8 @@
         <section class="about">
           <h2>How to read this</h2>
           <p>NISAR's L-band radar sees through cloud and through reed and forest canopy. Calm open water reflects the pulse away, so it looks dark. Water under vegetation bounces the pulse back off the stems, so it looks very bright in HH. That second class is what optical satellites miss.</p>
-          <p>Classes come from simple HH/HV thresholds and are not yet validated against field data.</p>
+          <p>Water is mapped only inside the wetland domain (ESA WorldCover 2021 water and herbaceous wetland, minus the Black Sea): in summer, dry fields are as dark as calm water at L-band. Thresholds are set per scene from the image itself (Otsu), after a 5×5 speckle filter.</p>
+          <p>Against WorldCover 2021 water, the 3 July 2026 scene finds 87% of it. The map is not yet validated in the field.</p>
         </section>
       </aside>
     </main>

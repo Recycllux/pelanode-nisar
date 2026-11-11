@@ -16,6 +16,8 @@ export interface Scene {
   track: number | null;
   frame: number | null;
   overlay: string;
+  radar?: string | null;
+  thresholds_db?: Record<string, number>;
   bounds: Bounds;
   areas_km2: Record<string, number>;
   source: string;

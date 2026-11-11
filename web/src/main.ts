@@ -12,7 +12,7 @@ const { aois, scenes: allScenes, discharge, story } = await loadAll();
 const map = L.map("map", { zoomControl: true, preferCanvas: true });
 L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 15,
-  attribution: "&copy; OpenStreetMap contributors | NISAR: NASA/ISRO via ASF DAAC",
+  attribution: "&copy; OpenStreetMap contributors | NISAR: NASA/ISRO via ASF DAAC | ESA WorldCover 2021",
 }).addTo(map);
 
 let overlay: L.ImageOverlay | null = null;
@@ -20,6 +20,16 @@ let aoiBox: L.Rectangle | null = null;
 let current: Aoi | undefined;
 let scenes: Scene[] = [];
 let index = 0;
+let view: "water" | "radar" = "water";
+
+for (const v of ["water", "radar"] as const) {
+  $(`v-${v}`).addEventListener("click", () => {
+    view = v;
+    $("v-water").setAttribute("aria-pressed", String(v === "water"));
+    $("v-radar").setAttribute("aria-pressed", String(v === "radar"));
+    showScene(index);
+  });
+}
 
 const select = $<HTMLSelectElement>("aoi");
 for (const a of aois) select.add(new Option(a.name, a.aoi_id));
@@ -70,7 +80,8 @@ function showScene(i: number) {
   index = Math.max(0, Math.min(i, scenes.length - 1));
   slider.value = String(index);
   const s = scenes[index];
-  overlay = L.imageOverlay(s.overlay.startsWith("http") ? s.overlay : `data/${s.overlay}`, bounds(s), { opacity: 0.85 }).addTo(map);
+  const layer = view === "radar" && s.radar ? s.radar : s.overlay;
+  overlay = L.imageOverlay(`data/${layer}`, bounds(s), { opacity: view === "radar" ? 0.9 : 0.85 }).addTo(map);
   const w = waterKm2(s);
   const ch = changeFromFirst(scenes, index);
   const q = dischargeOn(discharge, current.discharge_point, s.acquired_at);
@@ -83,7 +94,9 @@ function showScene(i: number) {
       <dt>Change since first scene</dt><dd>${ch == null ? "–" : `${ch > 0 ? "+" : ""}${ch.toFixed(1)} %`}</dd>
       <dt>River discharge</dt><dd>${q == null ? "–" : `${Math.round(q)} m³/s <span class="chip modelled">modelled</span>`}</dd>
     </dl>
-    <p class="src"><span class="chip satellite">satellite</span> ${s.source}, track ${s.track ?? "?"}, frame ${s.frame ?? "?"}</p>`;
+    <p class="src"><span class="chip satellite">satellite</span> ${s.source}, track ${s.track ?? "?"}, frame ${s.frame ?? "?"}${
+      s.thresholds_db ? `. Water if HH &lt; ${s.thresholds_db.hh_db} dB and HV &lt; ${s.thresholds_db.hv_db} dB` : ""
+    }</p>`;
   renderChart($("chart"), scenes, series, story, index, showScene);
 }
 

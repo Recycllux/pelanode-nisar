@@ -24,8 +24,8 @@ def lonlat_grid(bounds, deg_per_px: float):
     return lons, lats
 
 
-def resample_to_lonlat(classes, x, y, epsg, bounds, deg_per_px=0.0005):
-    """Nearest-neighbour sample of a projected class raster onto a regular lon/lat grid."""
+def resample_to_lonlat(classes, x, y, epsg, bounds, deg_per_px=0.0005, fill=NODATA):
+    """Nearest-neighbour sample of a projected raster onto a regular lon/lat grid."""
     lons, lats = lonlat_grid(bounds, deg_per_px)
     lon2, lat2 = np.meshgrid(lons, lats)
     tx, ty = Transformer.from_crs(4326, epsg, always_xy=True).transform(lon2, lat2)
@@ -33,7 +33,7 @@ def resample_to_lonlat(classes, x, y, epsg, bounds, deg_per_px=0.0005):
     ci = np.rint((tx - x[0]) / dx).astype(np.int64)
     ri = np.rint((ty - y[0]) / dy).astype(np.int64)
     inside = (ci >= 0) & (ci < classes.shape[1]) & (ri >= 0) & (ri < classes.shape[0])
-    out = np.full(lon2.shape, NODATA, dtype=np.uint8)
+    out = np.full(lon2.shape, fill, dtype=classes.dtype)
     out[inside] = classes[ri[inside], ci[inside]]
     return out
 
@@ -47,14 +47,25 @@ def aoi_mask(x, y, epsg, bounds) -> np.ndarray:
 
 
 def write_png(classes: np.ndarray, path: Path) -> None:
-    lut = np.zeros((256, 4), dtype=np.uint8)
-    for c, rgba in PALETTE.items():
-        lut[c] = rgba
+    """Palette PNG (1 byte per pixel, transparent land): a few hundred kB per scene."""
+    img = Image.fromarray(classes, "P")
+    pal = []
+    for c in range(256):
+        pal.extend(PALETTE.get(c, (0, 0, 0, 0))[:3])
+    img.putpalette(pal)
+    alpha = bytes(PALETTE.get(c, (0, 0, 0, 0))[3] for c in range(4))
     path.parent.mkdir(parents=True, exist_ok=True)
-    Image.fromarray(lut[classes], "RGBA").save(path, optimize=True)
+    img.save(path, optimize=True, transparency=alpha)
 
 
-def scene_record(scene_id, aoi, window, classes, png_rel):
+def write_radar_jpg(hh_lonlat_db: np.ndarray, path: Path, lo: float = -25.0, hi: float = 0.0) -> None:
+    """Grey HH backscatter for the 'raw radar' view; NaN becomes black."""
+    v = np.clip((np.nan_to_num(hh_lonlat_db, nan=lo) - lo) / (hi - lo), 0, 1)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    Image.fromarray((v * 255).astype(np.uint8), "L").save(path, quality=70, optimize=True)
+
+
+def scene_record(scene_id, aoi, window, classes, png_rel, thresholds=None, radar_rel=None):
     masked = np.where(aoi_mask(window.x, window.y, window.epsg, aoi.bounds), classes, NODATA)
     return {
         "scene_id": scene_id,
@@ -64,6 +75,8 @@ def scene_record(scene_id, aoi, window, classes, png_rel):
         "track": window.track,
         "frame": window.frame,
         "overlay": png_rel,
+        "radar": radar_rel,
+        "thresholds_db": thresholds or {},
         "bounds": list(aoi.bounds),
         "areas_km2": class_areas_km2(masked.astype(np.uint8), window.pixel_area_m2),
         "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",

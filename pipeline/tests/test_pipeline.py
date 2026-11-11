@@ -6,10 +6,11 @@ import numpy as np
 import pytest
 
 from nisar_pipeline.aoi import Aoi
-from nisar_pipeline.classify import FLOODED_VEGETATION, LAND, NODATA, OPEN_WATER, class_areas_km2, classify, to_db
+from nisar_pipeline.classify import FLOODED_VEGETATION, LAND, NODATA, OPEN_WATER, class_areas_km2, classify, otsu, to_db
 from nisar_pipeline.export import resample_to_lonlat, scene_record, upsert_manifest, write_png
 from nisar_pipeline.gcov import GRID, IDENT, read_window
 from nisar_pipeline.glofas import river_cell
+from nisar_pipeline.reference import sea_mask
 
 
 def db(x):
@@ -21,11 +22,34 @@ def test_to_db_masks_bad_values():
     assert out[0] == 0 and np.isnan(out[1:4]).all() and out[4] == pytest.approx(-10)
 
 
+def test_otsu_splits_two_modes():
+    rng = np.random.default_rng(0)
+    v = np.concatenate([rng.normal(-20, 1.5, 5000), rng.normal(-8, 1.5, 5000)])
+    assert -16 < otsu(v) < -12
+
+
+def blocks(values, n=10):
+    """Each value fills an n x n block, so the speckle filter keeps block centres intact."""
+    return np.kron(np.asarray(values, dtype=float), np.ones((n, n)))
+
+
 def test_classify_four_classes():
-    hh = db([[-22, -10], [-1, np.nan]])
-    hv = db([[-28, -16], [-12, -20]])
-    c = classify(hh, hv)
+    hh = db(blocks([[-22, -10], [-1, -10]]))
+    hv = db(blocks([[-28, -16], [-12, -16]]))
+    hh[10:, 10:] = np.nan
+    res = classify(hh, hv)
+    c = res.classes[5::10, 5::10]
     assert c.tolist() == [[OPEN_WATER, LAND], [FLOODED_VEGETATION, NODATA]]
+    assert -16 <= res.used["hh_db"] <= -9
+
+
+def test_classify_respects_domain():
+    hh = db(blocks([[-22, -22]]))
+    hv = db(blocks([[-28, -28]]))
+    domain = np.zeros(hh.shape, bool)
+    domain[:, :10] = True
+    c = classify(hh, hv, domain).classes[5, 5::10]
+    assert c.tolist() == [OPEN_WATER, NODATA]
 
 
 def test_classify_shape_mismatch():
@@ -69,7 +93,7 @@ def test_window_classify_export_roundtrip(tmp_path):
     win = read_window(tmp_path / "s.h5", aoi.bounds)
     assert win.epsg == 32635 and win.pass_direction == "Ascending" and win.track == 42
     assert win.hh.shape[0] < 800 and win.hh.shape[1] < 600  # only the window was read
-    classes = classify(win.hh, win.hv)
+    classes = classify(win.hh, win.hv).classes
     over = resample_to_lonlat(classes, win.x, win.y, win.epsg, aoi.bounds, 0.005)
     assert {OPEN_WATER, LAND} <= set(np.unique(over).tolist())
     write_png(over, tmp_path / "o.png")
@@ -94,3 +118,23 @@ def test_river_cell_picks_main_channel():
     q[:, 2, 0] = 5000  # main channel, off the town point
     q[:, 1, 1] = 10
     assert river_cell(q, lats, lons, 45.15, 28.8) == (2, 0)
+
+
+def test_sea_mask_keeps_lagoon_and_drops_sea():
+    water = np.zeros((200, 200), bool)
+    water[:, 150:] = True          # sea along the east edge
+    water[80:120, 40:100] = True   # lagoon inside
+    water[100:103, 100:150] = True # narrow channel joining lagoon to sea
+    sea = sea_mask(water, erode_px=5, grow_px=10)
+    assert sea[:, 160:].all()
+    assert not sea[90:110, 50:90].any()
+
+
+def test_single_pol_scene_is_reported(tmp_path):
+    from nisar_pipeline.gcov import MissingPolarization
+
+    make_gcov(tmp_path / "s.h5")
+    with h5py.File(tmp_path / "s.h5", "a") as f:
+        del f[GRID + "/HVHV"]
+    with pytest.raises(MissingPolarization):
+        read_window(tmp_path / "s.h5", (28.1, 44.9, 28.6, 45.2))

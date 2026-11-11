@@ -6,8 +6,6 @@ AOI are read from disk, so a multi-GB frame costs a few tens of MB of memory.
 Check the paths against the first real file (h5ls -r) before trusting a run.
 """
 from dataclasses import dataclass
-from pathlib import Path
-
 import h5py
 import numpy as np
 from pyproj import Transformer
@@ -51,6 +49,10 @@ def _epsg(f: h5py.File) -> int:
     return int(proj[()])
 
 
+class MissingPolarization(ValueError):
+    """The product lacks HV (some acquisitions are single-pol HH)."""
+
+
 def _index_range(coords: np.ndarray, lo: float, hi: float) -> slice:
     idx = np.nonzero((coords >= lo) & (coords <= hi))[0]
     if idx.size == 0:
@@ -58,8 +60,11 @@ def _index_range(coords: np.ndarray, lo: float, hi: float) -> slice:
     return slice(int(idx[0]), int(idx[-1]) + 1)
 
 
-def read_window(path: Path, bounds: tuple[float, float, float, float]) -> GcovWindow:
+def read_window(path, bounds: tuple[float, float, float, float]) -> GcovWindow:
+    """`path` may be a local path or an open binary file object (e.g. a remote file)."""
     with h5py.File(path, "r") as f:
+        if f"{GRID}/HVHV" not in f:
+            raise MissingPolarization("no HVHV layer (single-pol acquisition)")
         epsg = _epsg(f)
         to_proj = Transformer.from_crs(4326, epsg, always_xy=True)
         w, s, e, n = bounds

@@ -22,6 +22,10 @@ header { display: flex; gap: 16px; align-items: center; padding: 10px 16px; bord
 .brand span { color: var(--flooded); }
 h1 { font-size: 16px; font-weight: 600; margin: 0; flex: 1; }
 h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin: 0 0 8px; }
+.views { display: flex; gap: 0; }
+.views button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid var(--line); background: var(--bg); color: var(--muted); cursor: pointer; }
+.views button:first-child { border-radius: 6px 0 0 6px; } .views button:last-child { border-radius: 0 6px 6px 0; border-left: 0; }
+.views button[aria-pressed="true"] { background: var(--panel); color: var(--ink); font-weight: 600; }
 select { font: inherit; padding: 4px 8px; border-radius: 6px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); }
 main { display: grid; grid-template-columns: 1fr 380px; min-height: 0; }
 #map { min-height: 420px; }

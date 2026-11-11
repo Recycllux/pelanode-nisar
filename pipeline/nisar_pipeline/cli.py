@@ -1,7 +1,7 @@
 """Command line entry points.
 
   nisar-pipeline search  --aoi danube-delta --start 2026-06-17 --end 2026-11-10
-  nisar-pipeline process --aoi danube-delta --gcov data/raw/*.h5
+  nisar-pipeline process --aoi danube-delta --scenes data/raw/danube-delta_scenes.json --track 100 --frame 24
   nisar-pipeline glofas  --start 2026-06-01 --end 2026-11-10
 """
 import argparse
@@ -25,26 +25,70 @@ def cmd_search(a):
         download(scenes, RAW)
 
 
+def _sources(a):
+    """Local GCOV paths, or remote URLs from a `search` scene list (optionally one track/frame)."""
+    import json
+
+    if a.gcov:
+        return [(Path(p).stem, p, False) for p in a.gcov]
+    scenes = json.loads(Path(a.scenes).read_text())
+    out = []
+    for s in scenes:
+        if a.track is not None and s["path"] != a.track:
+            continue
+        if a.frame is not None and s["frame"] != a.frame:
+            continue
+        out.append((s["url"].rsplit("/", 1)[-1].removesuffix(".h5"), s["url"], True))
+    return out
+
+
 def cmd_process(a):
-    from .classify import classify
-    from .export import resample_to_lonlat, scene_record, upsert_manifest, write_png
-    from .gcov import read_window
+    import numpy as np
+
+    from .classify import classify, to_db
+    from .export import resample_to_lonlat, scene_record, upsert_manifest, write_png, write_radar_jpg
+    from .gcov import MissingPolarization, read_window
+    from .reference import domain_on_grid, read_worldcover
+    from .search import open_remote
 
     aoi = AOIS[a.aoi]
-    for path in map(Path, a.gcov):
-        win = read_window(path, aoi.bounds)
-        classes = classify(win.hh, win.hv)
-        overlay = resample_to_lonlat(classes, win.x, win.y, win.epsg, aoi.bounds, a.deg_per_px)
-        png_rel = f"overlays/{aoi.aoi_id}/{path.stem}.png"
+    manifest = WEB_DATA / "manifest.json"
+    done = set()
+    if manifest.exists() and not a.force:
+        import json
+
+        done = {s["scene_id"] for s in json.loads(manifest.read_text())["scenes"] if s["aoi_id"] == aoi.aoi_id}
+    wc = None
+    domains = {}
+    for scene_id, src, remote in _sources(a):
+        if scene_id in done:
+            print(f"{scene_id}: already processed, skipping")
+            continue
+        try:
+            win = read_window(open_remote(src) if remote else src, aoi.bounds)
+        except MissingPolarization as e:
+            print(f"{scene_id}: skipped, {e}", flush=True)
+            continue
+        if wc is None:
+            wc = read_worldcover(aoi.bounds)
+        key = (win.epsg, float(win.x[0]), float(win.y[0]), win.hh.shape)
+        if key not in domains:
+            domains[key] = domain_on_grid(*wc, win.x, win.y, win.epsg)[0]
+        res = classify(win.hh, win.hv, domains[key])
+        overlay = resample_to_lonlat(res.classes, win.x, win.y, win.epsg, aoi.bounds, a.deg_per_px)
+        hh_ll = resample_to_lonlat(win.hh, win.x, win.y, win.epsg, aoi.bounds, a.deg_per_px * 2, fill=np.nan)
+        png_rel = f"overlays/{aoi.aoi_id}/{scene_id}.png"
+        jpg_rel = f"radar/{aoi.aoi_id}/{scene_id}.jpg"
         write_png(overlay, WEB_DATA / png_rel)
-        upsert_manifest(WEB_DATA / "manifest.json", scene_record(path.stem, aoi, win, classes, png_rel))
-        print(f"{path.name}: {win.start_time} -> {png_rel}")
+        write_radar_jpg(to_db(hh_ll), WEB_DATA / jpg_rel)
+        upsert_manifest(manifest, scene_record(scene_id, aoi, win, res.classes, png_rel, res.used, jpg_rel))
+        print(f"{scene_id}: {win.start_time} thresholds {res.used}", flush=True)
 
 
 def cmd_glofas(a):
     from .glofas import extract, request
 
-    grib = request(date.fromisoformat(a.start), date.fromisoformat(a.end), RAW / "glofas.grib2")
+    grib = request(date.fromisoformat(a.start), date.fromisoformat(a.end), RAW / "glofas.nc")
     extract(grib, WEB_DATA / "discharge.json")
 
 
@@ -61,7 +105,12 @@ def main(argv=None):
 
     pr = sub.add_parser("process", help="classify GCOV files into web overlays")
     pr.add_argument("--aoi", choices=AOIS, required=True)
-    pr.add_argument("--gcov", nargs="+", required=True)
+    src = pr.add_mutually_exclusive_group(required=True)
+    src.add_argument("--gcov", nargs="+", help="local GCOV .h5 files")
+    src.add_argument("--scenes", help="scene list JSON written by `search`; files are read remotely")
+    pr.add_argument("--track", type=int)
+    pr.add_argument("--frame", type=int)
+    pr.add_argument("--force", action="store_true", help="reprocess scenes already in the manifest")
     pr.add_argument("--deg-per-px", type=float, default=0.0005)
     pr.set_defaults(fn=cmd_process)
 

@@ -31,9 +31,8 @@ def _days(start: date, end: date):
 def request(start: date, end: date, target: Path) -> Path:
     import cdsapi
 
-    key = os.environ.get("EWDS_API_KEY")
-    if not key:
-        raise SystemExit("EWDS_API_KEY is not set")
+    # Behind a proxy that injects the PRIVATE-TOKEN header, any placeholder works.
+    key = os.environ.get("EWDS_API_KEY", "injected-by-proxy")
     days = list(_days(start, end))
     lats = [p[0] for p in POINTS.values()]
     lons = [p[1] for p in POINTS.values()]
@@ -45,11 +44,12 @@ def request(start: date, end: date, target: Path) -> Path:
             "system_version": ["version_4_0"],
             "hydrological_model": ["lisflood"],
             "product_type": ["intermediate"],
-            "variable": ["river_discharge_in_the_last_24_hours"],
-            "hyear": sorted({f"{d.year}" for d in days}),
-            "hmonth": sorted({f"{d.month:02d}" for d in days}),
-            "hday": sorted({f"{d.day:02d}" for d in days}),
-            "data_format": "grib2",
+            "variable": ["average_river_discharge_in_the_last_24_hours"],
+            "timespan": ["time_mean"],
+            "year": sorted({f"{d.year}" for d in days}),
+            "month": sorted({f"{d.month:02d}" for d in days}),
+            "day": sorted({f"{d.day:02d}" for d in days}),
+            "data_format": "netcdf",
             "download_format": "unarchived",
             "area": area,
         },
@@ -70,12 +70,14 @@ def river_cell(values: np.ndarray, lats: np.ndarray, lons: np.ndarray, lat: floa
     return np.unravel_index(int(np.argmax(mean)), mean.shape)
 
 
-def extract(grib: Path, out_json: Path) -> None:
+def extract(nc: Path, out_json: Path) -> None:
     import xarray as xr
 
-    ds = xr.open_dataset(grib, engine="cfgrib")
-    q = ds["dis24"].values  # (time, lat, lon)
-    times = [str(t)[:10] for t in ds["valid_time"].values]
+    ds = xr.open_dataset(nc)
+    var = next(v for v in ds.data_vars if ds[v].ndim == 3)
+    tname = next(c for c in ("valid_time", "time") if c in ds.coords)
+    q = ds[var].transpose(tname, "latitude", "longitude").values
+    times = [str(t)[:10] for t in ds[tname].values]
     series = {}
     for pid, (lat, lon) in POINTS.items():
         i, j = river_cell(q, ds["latitude"].values, ds["longitude"].values, lat, lon)
