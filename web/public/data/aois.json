@@ -1,0 +1,16 @@
+[
+  {
+    "aoi_id": "danube-delta",
+    "name": "Danube Delta",
+    "bounds": [28.65, 44.75, 29.75, 45.45],
+    "note": "Main study area: delta lakes, reed beds and flooded forest between the Chilia, Sulina and Sf. Gheorghe branches.",
+    "discharge_point": "TULCEA"
+  },
+  {
+    "aoi_id": "srebarna",
+    "name": "Srebarna Lake",
+    "bounds": [27.03, 44.08, 27.12, 44.13],
+    "note": "Case study: Ramsar/UNESCO lake near Silistra that declared an emergency on 14 July 2026 during the record low water.",
+    "discharge_point": "SILISTRA"
+  }
+]

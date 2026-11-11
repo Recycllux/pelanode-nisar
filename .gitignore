@@ -1,0 +1,9 @@
+node_modules/
+web/dist/
+pipeline/data/raw/
+__pycache__/
+*.egg-info/
+.venv/
+*.h5
+*.grib2
+*.idx

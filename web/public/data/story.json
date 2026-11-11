@@ -1,0 +1,38 @@
+{
+  "title": "The Delta that shrinks and refills",
+  "events": [
+    {
+      "date": "2026-07-07",
+      "text": "Water at Ruse falls 9 cm below the gauge zero; Bulgarian navigation is disrupted on six shallow stretches.",
+      "source": "BTA",
+      "url": "https://www.bta.bg/en/news/1184290-danube-ecosystems-face-growing-strain-from-low-water-levels"
+    },
+    {
+      "date": "2026-07-14",
+      "text": "Srebarna Lake (Ramsar, UNESCO) declares a state of emergency and starts pumping water.",
+      "source": "BTA",
+      "url": "https://www.bta.bg/en/news/1184290-danube-ecosystems-face-growing-strain-from-low-water-levels"
+    },
+    {
+      "date": "2026-07-28",
+      "text": "The Danube hits a record 31 cm low in Budapest.",
+      "source": "IntelliNews",
+      "url": "https://www.intellinews.com/danube-hits-record-31cm-low-as-drought-idles-central-european-reactors-460944/"
+    },
+    {
+      "date": "2026-07-31",
+      "text": "Cernavoda shuts one of its two reactors as the river pulls back from the intake; Romania declares a 30-day state of alert.",
+      "source": "IntelliNews",
+      "url": "https://www.intellinews.com/danube-hits-record-31cm-low-as-drought-idles-central-european-reactors-460944/"
+    },
+    {
+      "date": "2026-08-03",
+      "text": "The Romanian Navy uses a controlled blast and sunken barges to steer water towards the Cernavoda intake.",
+      "source": "Insurance Journal",
+      "url": "https://insurancejournal.com/news/international/2026/08/05/880311.htm"
+    }
+  ],
+  "gaps": [
+    { "from": "2026-07-27", "to": "2026-08-10", "text": "No NISAR data (mission data gap)" }
+  ]
+}

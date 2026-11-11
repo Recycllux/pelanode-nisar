@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PelaNode NISAR</title>
+    <meta name="description" content="NISAR L-band radar maps of open water and water under vegetation in the Danube Delta during the 2026 drought." />
+  </head>
+  <body>
+    <header>
+      <div class="brand">PelaNode <span>NISAR</span></div>
+      <h1 id="title">The Delta that shrinks and refills</h1>
+      <select id="aoi" aria-label="Study area"></select>
+    </header>
+    <main>
+      <div id="map" aria-label="Map"></div>
+      <aside>
+        <section id="scene-info"></section>
+        <section>
+          <h2>Water area vs. river flow</h2>
+          <div id="chart"></div>
+          <p class="legend">
+            <span class="sw open"></span>open water
+            <span class="sw flooded"></span>water under vegetation
+            <span class="sw q"></span>discharge <span class="chip modelled">modelled</span>
+            <span class="sw gap"></span>no NISAR data
+          </p>
+        </section>
+        <section>
+          <h2>What happened on the river</h2>
+          <ol id="story"></ol>
+        </section>
+        <section class="about">
+          <h2>How to read this</h2>
+          <p>NISAR's L-band radar sees through cloud and through reed and forest canopy. Calm open water reflects the pulse away, so it looks dark. Water under vegetation bounces the pulse back off the stems, so it looks very bright in HH. That second class is what optical satellites miss.</p>
+          <p>Classes come from simple HH/HV thresholds and are not yet validated against field data.</p>
+        </section>
+      </aside>
+    </main>
+    <footer>
+      <input id="slider" type="range" min="0" max="0" value="0" aria-label="Scene date" />
+      <span id="date"></span>
+    </footer>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
