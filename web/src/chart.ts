@@ -2,7 +2,9 @@ import type { DischargePoint, Scene, Story } from "./types";
 import { waterKm2 } from "./data";
 
 const W = 640;
-const H = 200;
+const H = 150;
+
+export type Metric = "open" | "flooded";
 const PAD = { l: 48, r: 52, t: 12, b: 24 };
 
 const svgEl = (tag: string, attrs: Record<string, string | number>) => {
@@ -11,9 +13,10 @@ const svgEl = (tag: string, attrs: Record<string, string | number>) => {
   return e;
 };
 
-/** Water area per scene (bars) against modelled discharge (line), on one time axis. */
+/** One water class per scene (bars) against modelled discharge (line), on one time axis. */
 export function renderChart(
   host: HTMLElement,
+  metric: Metric,
   scenes: Scene[],
   discharge: DischargePoint[] | null,
   story: Story | null,
@@ -29,7 +32,8 @@ export function renderChart(
   const t0 = Math.min(...times);
   const t1 = Math.max(...times, t0 + 86_400_000);
   const x = (t: number) => PAD.l + ((t - t0) / (t1 - t0)) * (W - PAD.l - PAD.r);
-  const maxA = Math.max(1, ...scenes.map((s) => waterKm2(s).total));
+  const val = (s: Scene) => waterKm2(s)[metric];
+  const maxA = Math.max(1, ...scenes.map(val));
   const yA = (v: number) => H - PAD.b - (v / maxA) * (H - PAD.t - PAD.b);
 
   const svg = svgEl("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": "Water area and river discharge over time" });
@@ -53,13 +57,12 @@ export function renderChart(
 
   const bw = Math.max(4, Math.min(14, (W - PAD.l - PAD.r) / Math.max(scenes.length, 1) / 2));
   scenes.forEach((s, i) => {
-    const { open, flooded } = waterKm2(s);
+    const v = val(s);
     const cx = x(Date.parse(s.acquired_at));
     const g = svgEl("g", { class: i === selected ? "bar sel" : "bar", tabindex: 0 });
-    g.append(svgEl("rect", { x: cx - bw / 2, y: yA(open), width: bw, height: H - PAD.b - yA(open), class: "open" }));
-    g.append(svgEl("rect", { x: cx - bw / 2, y: yA(open + flooded), width: bw, height: yA(open) - yA(open + flooded), class: "flooded" }));
+    g.append(svgEl("rect", { x: cx - bw / 2, y: yA(v), width: bw, height: H - PAD.b - yA(v), class: metric }));
     const tip = svgEl("title", {});
-    tip.textContent = `${s.acquired_at.slice(0, 10)}: ${open.toFixed(1)} km² open water, ${flooded.toFixed(1)} km² under vegetation`;
+    tip.textContent = `${s.acquired_at.slice(0, 10)}: ${v.toFixed(1)} km² ${metric === "open" ? "open water" : "water under vegetation"}`;
     g.append(tip);
     g.addEventListener("click", () => onSelect(i));
     g.addEventListener("keydown", (e) => (e as KeyboardEvent).key === "Enter" && onSelect(i));

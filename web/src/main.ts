@@ -74,7 +74,7 @@ function showScene(i: number) {
     info.innerHTML = `<h2>${current?.name ?? "No study area"}</h2>
       <p class="empty">No NISAR scenes processed for this area yet. Run <code>nisar-pipeline search</code> and <code>process</code> (see README).</p>`;
     $("date").textContent = "";
-    renderChart($("chart"), [], series, story, -1, () => {});
+    for (const m of ["flooded", "open"] as const) renderChart($(`chart-${m}`), m, [], series, story, -1, () => {});
     return;
   }
   index = Math.max(0, Math.min(i, scenes.length - 1));
@@ -97,7 +97,7 @@ function showScene(i: number) {
     <p class="src"><span class="chip satellite">satellite</span> ${s.source}, track ${s.track ?? "?"}, frame ${s.frame ?? "?"}${
       s.thresholds_db ? `. Water if HH &lt; ${s.thresholds_db.hh_db} dB and HV &lt; ${s.thresholds_db.hv_db} dB` : ""
     }</p>`;
-  renderChart($("chart"), scenes, series, story, index, showScene);
+  for (const m of ["flooded", "open"] as const) renderChart($(`chart-${m}`), m, scenes, series, story, index, showScene);
 }
 
 if (aois.length) setAoi(aois[0].aoi_id);

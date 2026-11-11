@@ -36,12 +36,13 @@ dt { color: var(--muted); } dd { margin: 0; font-variant-numeric: tabular-nums; 
 .note, .src, .about p, .empty { color: var(--muted); margin: 6px 0; }
 .chip { font-size: 11px; padding: 1px 6px; border-radius: 999px; border: 1px solid currentColor; }
 .chip.modelled { color: var(--q); } .chip.satellite { color: var(--open); }
-#chart svg { width: 100%; height: auto; display: block; }
-#chart .open { fill: var(--open); } #chart .flooded { fill: var(--flooded); }
-#chart .bar { cursor: pointer; opacity: 0.75; } #chart .bar.sel, #chart .bar:focus { opacity: 1; outline: none; }
-#chart .q-line { fill: none; stroke: var(--q); stroke-width: 1.5; }
-#chart .gap { fill: var(--gap); }
-#chart .axis { fill: var(--muted); font-size: 10px; }
+h2.sub { margin-top: 12px; }
+#chart-open svg, #chart-flooded svg { width: 100%; height: auto; display: block; }
+[id^="chart-"] .open { fill: var(--open); } [id^="chart-"] .flooded { fill: var(--flooded); }
+[id^="chart-"] .bar { cursor: pointer; opacity: 0.75; } [id^="chart-"] .bar.sel, [id^="chart-"] .bar:focus { opacity: 1; outline: none; }
+[id^="chart-"] .q-line { fill: none; stroke: var(--q); stroke-width: 1.5; }
+[id^="chart-"] .gap { fill: var(--gap); }
+[id^="chart-"] .axis { fill: var(--muted); font-size: 10px; }
 .legend { color: var(--muted); font-size: 12px; display: flex; flex-wrap: wrap; gap: 4px 10px; align-items: center; }
 .sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: middle; }
 .sw.open { background: var(--open); } .sw.flooded { background: var(--flooded); } .sw.q { background: var(--q); height: 2px; } .sw.gap { background: var(--gap); }
