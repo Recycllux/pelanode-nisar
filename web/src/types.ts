@@ -17,7 +17,7 @@ export interface Scene {
   frame: number | null;
   overlay: string;
   radar?: string | null;
-  thresholds_db?: Record<string, number>;
+  thresholds_db?: { hh_db: number; hv_db: number; flooded_veg_hh_db: number; clamped?: string[] };
   bounds: Bounds;
   areas_km2: Record<string, number>;
   source: string;

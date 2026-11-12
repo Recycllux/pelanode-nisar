@@ -52,7 +52,7 @@ def cmd_process(a):
     from .search import open_remote
 
     aoi = AOIS[a.aoi]
-    manifest = WEB_DATA / "manifest.json"
+    manifest = Path(a.manifest) if a.manifest else WEB_DATA / "manifest.json"
     done = set()
     if manifest.exists() and not a.force:
         import json
@@ -75,6 +75,10 @@ def cmd_process(a):
         if key not in domains:
             domains[key] = domain_on_grid(*wc, win.x, win.y, win.epsg)[0]
         res = classify(win.hh, win.hv, domains[key])
+        if a.stats_only:
+            upsert_manifest(manifest, scene_record(scene_id, aoi, win, res.classes, None, res.used, None))
+            print(f"{scene_id}: {win.start_time} stats only, thresholds {res.used}", flush=True)
+            continue
         overlay = resample_to_lonlat(res.classes, win.x, win.y, win.epsg, aoi.bounds, a.deg_per_px)
         hh_ll = resample_to_lonlat(win.hh, win.x, win.y, win.epsg, aoi.bounds, a.deg_per_px * 2, fill=np.nan)
         png_rel = f"overlays/{aoi.aoi_id}/{scene_id}.png"
@@ -90,6 +94,29 @@ def cmd_glofas(a):
 
     grib = request(date.fromisoformat(a.start), date.fromisoformat(a.end), RAW / "glofas.nc")
     extract(grib, WEB_DATA / "discharge.json")
+
+
+def cmd_optical(a):
+    import json
+    from datetime import date
+
+    from .optical import best_s2_day, compare, write_report
+
+    aoi = AOIS[a.aoi]
+    scenes = [s for s in json.loads((WEB_DATA / "manifest.json").read_text())["scenes"] if s["aoi_id"] == aoi.aoi_id]
+    rows = []
+    for s in scenes:
+        nisar_day = date.fromisoformat(s["acquired_at"][:10])
+        pick = best_s2_day(a.tiles, nisar_day, a.days, aoi)
+        if not pick or pick["clear_fraction"] < a.min_clear:
+            print(f"{nisar_day}: no clear Sentinel-2 within {a.days} days", flush=True)
+            continue
+        res = compare(WEB_DATA / s["overlay"], pick["products"], aoi, a.deg_per_px)
+        row = {"nisar_date": str(nisar_day), "s2_date": str(pick["day"]), "s2_products": pick["products"],
+               "s2_clear_fraction": pick["clear_fraction"], **res}
+        rows.append(row)
+        print(json.dumps(row, default=str), flush=True)
+    write_report(rows, Path(a.out))
 
 
 def main(argv=None):
@@ -111,6 +138,8 @@ def main(argv=None):
     pr.add_argument("--track", type=int)
     pr.add_argument("--frame", type=int)
     pr.add_argument("--force", action="store_true", help="reprocess scenes already in the manifest")
+    pr.add_argument("--manifest", help="manifest to write (default: the web app's manifest.json)")
+    pr.add_argument("--stats-only", action="store_true", help="areas only, no images (for cross-checks)")
     pr.add_argument("--deg-per-px", type=float, default=0.0005)
     pr.set_defaults(fn=cmd_process)
 
@@ -118,6 +147,15 @@ def main(argv=None):
     g.add_argument("--start", required=True)
     g.add_argument("--end", required=True)
     g.set_defaults(fn=cmd_glofas)
+
+    o = sub.add_parser("optical", help="cross-check NISAR open water against Sentinel-2")
+    o.add_argument("--aoi", choices=AOIS, required=True)
+    o.add_argument("--tiles", nargs="+", required=True, help="MGRS tiles, e.g. 35TQK 35TQL")
+    o.add_argument("--days", type=int, default=5)
+    o.add_argument("--min-clear", type=float, default=0.6)
+    o.add_argument("--deg-per-px", type=float, default=0.0005)
+    o.add_argument("--out", required=True)
+    o.set_defaults(fn=cmd_optical)
 
     a = p.parse_args(argv)
     a.fn(a)

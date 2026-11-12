@@ -138,3 +138,10 @@ def test_single_pol_scene_is_reported(tmp_path):
         del f[GRID + "/HVHV"]
     with pytest.raises(MissingPolarization):
         read_window(tmp_path / "s.h5", (28.1, 44.9, 28.6, 45.2))
+
+
+def test_clamped_threshold_is_flagged():
+    rng = np.random.default_rng(1)
+    bright = 10 ** (rng.normal(-5.0, 0.5, (40, 40)) / 10)  # no dark water peak at all
+    res = classify(bright, bright, None)
+    assert "hh" in res.used["clamped"] and "hv" in res.used["clamped"]

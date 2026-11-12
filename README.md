@@ -28,6 +28,23 @@ ten scenes it tracks modelled discharge closely (Pearson r = 0.94; open water r 
 not a validated result: both series also follow the season, and denser late-summer reed canopy can weaken the
 double bounce on its own. The 25 September scene is single-pol (HH only) and is skipped.
 
+## Validation
+
+**Sentinel-2 optical check** (`nisar-pipeline optical`). For each NISAR date the clearest Sentinel-2 L2A day
+within 5 days is read straight from the public COG bucket (MNDWI > 0, clouds masked with SCL) on the same grid.
+Open water agrees on 89-94% of the compared pixels; 77-94% of the optical water is found by NISAR and 77-87%
+of NISAR water is confirmed optically. 31 October had no clear optical day.
+Details: `pipeline/data/validation/delta_sentinel2.json`.
+
+**Second orbit** (`process --track 172 --frame 25 --stats-only`). Track 172 sees the western Delta from another
+geometry. On the 7 scenes that pass QC, water under vegetation falls from 0.84% (8 July) to 0.32-0.47%
+(September/October) of the observed wetland, the same direction as track 100 (1.98% to 0.12-0.19%), though
+flatter. Three scenes (26 June, 13 August, 12 October) are flagged because the HV Otsu threshold hit its limit,
+a sign of wind or rain on the water; they are kept in the file but left out of the trend.
+Details: `pipeline/data/validation/cross_track.json`.
+
+Every scene now records `thresholds_db.clamped`, so the app and the analysis can drop unreliable dates.
+
 ## Layout
 
 | Folder | What it is |

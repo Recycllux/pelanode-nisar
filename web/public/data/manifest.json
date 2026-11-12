@@ -12,7 +12,8 @@
       "thresholds_db": {
         "hh_db": -11.81,
         "hv_db": -17.41,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -41,7 +42,8 @@
       "thresholds_db": {
         "hh_db": -12.34,
         "hv_db": -17.06,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -70,7 +72,8 @@
       "thresholds_db": {
         "hh_db": -12.34,
         "hv_db": -16.89,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -99,7 +102,8 @@
       "thresholds_db": {
         "hh_db": -12.86,
         "hv_db": -17.94,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -128,7 +132,8 @@
       "thresholds_db": {
         "hh_db": -13.39,
         "hv_db": -18.46,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -157,7 +162,8 @@
       "thresholds_db": {
         "hh_db": -13.74,
         "hv_db": -18.29,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -186,7 +192,8 @@
       "thresholds_db": {
         "hh_db": -12.86,
         "hv_db": -17.76,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -215,7 +222,8 @@
       "thresholds_db": {
         "hh_db": -13.91,
         "hv_db": -17.59,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -244,7 +252,8 @@
       "thresholds_db": {
         "hh_db": -12.16,
         "hv_db": -17.59,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -273,7 +282,8 @@
       "thresholds_db": {
         "hh_db": -12.34,
         "hv_db": -17.06,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
