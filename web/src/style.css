@@ -57,3 +57,6 @@ footer input { flex: 1; }
   #map { height: 55vh; }
   aside { border-left: 0; }
 }
+
+.qc { margin: 8px 0 0; padding: 6px 8px; border-radius: 6px; font-size: 12px; background: var(--qc-bg, #fff4e0); color: var(--qc-fg, #7a4b00); }
+@media (prefers-color-scheme: dark) { .qc { --qc-bg: #3a2a10; --qc-fg: #f5c97a; } }

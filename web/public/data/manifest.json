@@ -12,7 +12,8 @@
       "thresholds_db": {
         "hh_db": -11.81,
         "hv_db": -17.41,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -41,7 +42,8 @@
       "thresholds_db": {
         "hh_db": -12.34,
         "hv_db": -17.06,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -70,7 +72,8 @@
       "thresholds_db": {
         "hh_db": -12.34,
         "hv_db": -16.89,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -99,7 +102,8 @@
       "thresholds_db": {
         "hh_db": -12.86,
         "hv_db": -17.94,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -128,7 +132,8 @@
       "thresholds_db": {
         "hh_db": -13.39,
         "hv_db": -18.46,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -157,7 +162,8 @@
       "thresholds_db": {
         "hh_db": -13.74,
         "hv_db": -18.29,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -186,7 +192,8 @@
       "thresholds_db": {
         "hh_db": -12.86,
         "hv_db": -17.76,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -215,7 +222,8 @@
       "thresholds_db": {
         "hh_db": -13.91,
         "hv_db": -17.59,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -244,7 +252,8 @@
       "thresholds_db": {
         "hh_db": -12.16,
         "hv_db": -17.59,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -273,7 +282,8 @@
       "thresholds_db": {
         "hh_db": -12.34,
         "hv_db": -17.06,
-        "flooded_veg_hh_db": -4.0
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
       },
       "bounds": [
         28.65,
@@ -286,6 +296,913 @@
         "land / dry vegetation": 2606.1244,
         "open water": 965.6224,
         "water under vegetation": 6.3936
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_023_065_D_066_2005_DHDH_A_20260618T171147_20260618T171222_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-06-18T17:11:47.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_023_065_D_066_2005_DHDH_A_20260618T171147_20260618T171222_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_023_065_D_066_2005_DHDH_A_20260618T171147_20260618T171222_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -11.99,
+        "hv_db": -15.84,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.818,
+        "open water": 1.004,
+        "water under vegetation": 0.2832
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_023_166_D_066_2005_DHDH_A_20260625T172006_20260625T172041_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-06-25T17:20:06.000000000",
+      "pass_direction": "Descending",
+      "track": 166,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_023_166_D_066_2005_DHDH_A_20260625T172006_20260625T172041_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_023_166_D_066_2005_DHDH_A_20260625T172006_20260625T172041_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -11.99,
+        "hv_db": -14.44,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.8372,
+        "open water": 1.0132,
+        "water under vegetation": 0.2548
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_024_028_A_024_2005_DHDH_A_20260628T031156_20260628T031231_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-06-28T03:11:56.000000000",
+      "pass_direction": "Ascending",
+      "track": 28,
+      "frame": 24,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_024_028_A_024_2005_DHDH_A_20260628T031156_20260628T031231_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_024_028_A_024_2005_DHDH_A_20260628T031156_20260628T031231_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -14.26,
+        "hv_db": -17.59,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.878,
+        "open water": 0.9864,
+        "water under vegetation": 0.2408
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_024_065_D_066_2005_DHDH_A_20260630T171146_20260630T171221_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-06-30T17:11:46.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_024_065_D_066_2005_DHDH_A_20260630T171146_20260630T171221_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_024_065_D_066_2005_DHDH_A_20260630T171146_20260630T171221_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -11.64,
+        "hv_db": -14.96,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.844,
+        "open water": 1.0268,
+        "water under vegetation": 0.2344
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_024_166_D_066_2005_DHDH_A_20260707T172005_20260707T172040_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-07-07T17:20:05.000000000",
+      "pass_direction": "Descending",
+      "track": 166,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_024_166_D_066_2005_DHDH_A_20260707T172005_20260707T172040_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_024_166_D_066_2005_DHDH_A_20260707T172005_20260707T172040_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -10.94,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.8384,
+        "open water": 1.0504,
+        "water under vegetation": 0.2164
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_025_028_A_024_2005_DHDH_A_20260710T031156_20260710T031231_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-07-10T03:11:56.000000000",
+      "pass_direction": "Ascending",
+      "track": 28,
+      "frame": 24,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_025_028_A_024_2005_DHDH_A_20260710T031156_20260710T031231_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_025_028_A_024_2005_DHDH_A_20260710T031156_20260710T031231_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -13.74,
+        "hv_db": -18.46,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 4.0268,
+        "open water": 1.0056,
+        "water under vegetation": 0.0728
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_025_065_D_066_2005_DHDH_A_20260712T171145_20260712T171220_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-07-12T17:11:45.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_025_065_D_066_2005_DHDH_A_20260712T171145_20260712T171220_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_025_065_D_066_2005_DHDH_A_20260712T171145_20260712T171220_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -11.29,
+        "hv_db": -14.96,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.8268,
+        "open water": 1.0388,
+        "water under vegetation": 0.2396
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_025_166_D_066_2005_DHDH_A_20260719T172005_20260719T172040_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-07-19T17:20:05.000000000",
+      "pass_direction": "Descending",
+      "track": 166,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_025_166_D_066_2005_DHDH_A_20260719T172005_20260719T172040_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_025_166_D_066_2005_DHDH_A_20260719T172005_20260719T172040_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -11.64,
+        "hv_db": -14.44,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.9908,
+        "open water": 1.0252,
+        "water under vegetation": 0.0892
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_026_028_A_024_2005_DHDH_A_20260722T031155_20260722T031230_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-07-22T03:11:55.000000000",
+      "pass_direction": "Ascending",
+      "track": 28,
+      "frame": 24,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_026_028_A_024_2005_DHDH_A_20260722T031155_20260722T031230_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_026_028_A_024_2005_DHDH_A_20260722T031155_20260722T031230_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -14.61,
+        "hv_db": -18.99,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 4.0508,
+        "open water": 0.986,
+        "water under vegetation": 0.0684
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_026_065_D_066_2005_DHDH_A_20260724T171145_20260724T171220_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-07-24T17:11:45.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_026_065_D_066_2005_DHDH_A_20260724T171145_20260724T171220_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_026_065_D_066_2005_DHDH_A_20260724T171145_20260724T171220_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -11.11,
+        "hv_db": -15.49,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.9124,
+        "open water": 1.0244,
+        "water under vegetation": 0.1684
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_028_028_A_024_2005_DHDH_A_20260815T031154_20260815T031229_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-08-15T03:11:54.000000000",
+      "pass_direction": "Ascending",
+      "track": 28,
+      "frame": 24,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_028_028_A_024_2005_DHDH_A_20260815T031154_20260815T031229_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_028_028_A_024_2005_DHDH_A_20260815T031154_20260815T031229_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -14.26,
+        "hv_db": -18.81,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 4.044,
+        "open water": 0.9716,
+        "water under vegetation": 0.0896
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_028_065_D_066_2005_DHDH_A_20260817T171143_20260817T171218_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-08-17T17:11:43.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_028_065_D_066_2005_DHDH_A_20260817T171143_20260817T171218_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_028_065_D_066_2005_DHDH_A_20260817T171143_20260817T171218_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -11.81,
+        "hv_db": -16.36,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.9404,
+        "open water": 1.0004,
+        "water under vegetation": 0.1644
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_028_166_D_066_2005_DHDH_A_20260824T172003_20260824T172038_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-08-24T17:20:03.000000000",
+      "pass_direction": "Descending",
+      "track": 166,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_028_166_D_066_2005_DHDH_A_20260824T172003_20260824T172038_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_028_166_D_066_2005_DHDH_A_20260824T172003_20260824T172038_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -12.16,
+        "hv_db": -14.96,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 4.0008,
+        "open water": 1.0116,
+        "water under vegetation": 0.0928
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_029_028_A_024_2005_DHDH_A_20260827T031154_20260827T031229_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-08-27T03:11:54.000000000",
+      "pass_direction": "Ascending",
+      "track": 28,
+      "frame": 24,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_029_028_A_024_2005_DHDH_A_20260827T031154_20260827T031229_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_029_028_A_024_2005_DHDH_A_20260827T031154_20260827T031229_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -14.44,
+        "hv_db": -18.64,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 4.0808,
+        "open water": 0.9624,
+        "water under vegetation": 0.062
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_029_065_D_066_2005_DHDH_A_20260829T171143_20260829T171218_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-08-29T17:11:43.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_029_065_D_066_2005_DHDH_A_20260829T171143_20260829T171218_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_029_065_D_066_2005_DHDH_A_20260829T171143_20260829T171218_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -12.34,
+        "hv_db": -16.36,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.9572,
+        "open water": 0.99,
+        "water under vegetation": 0.158
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_029_166_D_066_2005_DHDH_A_20260905T172003_20260905T172038_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-09-05T17:20:03.000000000",
+      "pass_direction": "Descending",
+      "track": 166,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_029_166_D_066_2005_DHDH_A_20260905T172003_20260905T172038_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_029_166_D_066_2005_DHDH_A_20260905T172003_20260905T172038_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -11.29,
+        "hv_db": -14.44,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.9164,
+        "open water": 1.036,
+        "water under vegetation": 0.1528
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_030_028_A_024_2005_DHDH_A_20260908T031153_20260908T031228_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-09-08T03:11:53.000000000",
+      "pass_direction": "Ascending",
+      "track": 28,
+      "frame": 24,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_030_028_A_024_2005_DHDH_A_20260908T031153_20260908T031228_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_030_028_A_024_2005_DHDH_A_20260908T031153_20260908T031228_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -14.09,
+        "hv_db": -18.81,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 4.0432,
+        "open water": 0.9608,
+        "water under vegetation": 0.1012
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_030_065_D_066_2005_DHDH_A_20260910T171143_20260910T171218_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-09-10T17:11:43.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_030_065_D_066_2005_DHDH_A_20260910T171143_20260910T171218_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_030_065_D_066_2005_DHDH_A_20260910T171143_20260910T171218_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -11.81,
+        "hv_db": -16.36,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.942,
+        "open water": 0.9976,
+        "water under vegetation": 0.1656
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_030_166_D_066_2005_DHDH_A_20260917T172002_20260917T172037_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-09-17T17:20:02.000000000",
+      "pass_direction": "Descending",
+      "track": 166,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_030_166_D_066_2005_DHDH_A_20260917T172002_20260917T172037_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_030_166_D_066_2005_DHDH_A_20260917T172002_20260917T172037_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -10.41,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.8128,
+        "open water": 1.0412,
+        "water under vegetation": 0.2512
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_031_028_A_024_2005_DHDH_A_20260920T031153_20260920T031228_P05023_F_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-09-20T03:11:53.000000000",
+      "pass_direction": "Ascending",
+      "track": 28,
+      "frame": 24,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_031_028_A_024_2005_DHDH_A_20260920T031153_20260920T031228_P05023_F_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_031_028_A_024_2005_DHDH_A_20260920T031153_20260920T031228_P05023_F_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -13.91,
+        "hv_db": -18.46,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.9888,
+        "open water": 0.9572,
+        "water under vegetation": 0.1592
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_031_065_D_066_2005_DHDH_A_20260922T171143_20260922T171218_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-09-22T17:11:43.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_031_065_D_066_2005_DHDH_A_20260922T171143_20260922T171218_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_031_065_D_066_2005_DHDH_A_20260922T171143_20260922T171218_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -10.94,
+        "hv_db": -16.71,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.7576,
+        "open water": 1.1076,
+        "water under vegetation": 0.24
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_031_166_D_066_2005_DHDH_A_20260929T172002_20260929T172037_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-09-29T17:20:02.000000000",
+      "pass_direction": "Descending",
+      "track": 166,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_031_166_D_066_2005_DHDH_A_20260929T172002_20260929T172037_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_031_166_D_066_2005_DHDH_A_20260929T172002_20260929T172037_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -9.0,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hh",
+          "hv"
+        ]
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 4.4668,
+        "open water": 0.5228,
+        "water under vegetation": 0.1156
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_032_028_A_024_2005_DHDH_A_20261002T031153_20261002T031228_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-10-02T03:11:53.000000000",
+      "pass_direction": "Ascending",
+      "track": 28,
+      "frame": 24,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_032_028_A_024_2005_DHDH_A_20261002T031153_20261002T031228_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_032_028_A_024_2005_DHDH_A_20261002T031153_20261002T031228_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -13.91,
+        "hv_db": -18.29,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.9592,
+        "open water": 0.9524,
+        "water under vegetation": 0.1936
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_032_065_D_066_2005_DHDH_A_20261004T171143_20261004T171218_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-10-04T17:11:43.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_032_065_D_066_2005_DHDH_A_20261004T171143_20261004T171218_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_032_065_D_066_2005_DHDH_A_20261004T171143_20261004T171218_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -11.29,
+        "hv_db": -15.49,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.8456,
+        "open water": 1.0092,
+        "water under vegetation": 0.2504
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_032_166_D_066_2005_DHDH_A_20261011T172002_20261011T172037_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-10-11T17:20:02.000000000",
+      "pass_direction": "Descending",
+      "track": 166,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_032_166_D_066_2005_DHDH_A_20261011T172002_20261011T172037_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_032_166_D_066_2005_DHDH_A_20261011T172002_20261011T172037_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -10.59,
+        "hv_db": -14.09,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.6468,
+        "open water": 1.2444,
+        "water under vegetation": 0.214
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_033_028_A_024_2005_DHDH_A_20261014T031154_20261014T031229_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-10-14T03:11:54.000000000",
+      "pass_direction": "Ascending",
+      "track": 28,
+      "frame": 24,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_033_028_A_024_2005_DHDH_A_20261014T031154_20261014T031229_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_033_028_A_024_2005_DHDH_A_20261014T031154_20261014T031229_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -12.86,
+        "hv_db": -17.76,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.9256,
+        "open water": 0.968,
+        "water under vegetation": 0.2116
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_033_065_D_066_2005_DHDH_A_20261016T171143_20261016T171218_P05023_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-10-16T17:11:43.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_033_065_D_066_2005_DHDH_A_20261016T171143_20261016T171218_P05023_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_033_065_D_066_2005_DHDH_A_20261016T171143_20261016T171218_P05023_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -11.46,
+        "hv_db": -16.01,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.8544,
+        "open water": 0.9884,
+        "water under vegetation": 0.2624
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_033_166_D_066_2005_DHDH_A_20261023T172003_20261023T172038_P05036_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-10-23T17:20:03.000000000",
+      "pass_direction": "Descending",
+      "track": 166,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_033_166_D_066_2005_DHDH_A_20261023T172003_20261023T172038_P05036_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_033_166_D_066_2005_DHDH_A_20261023T172003_20261023T172038_P05036_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -10.06,
+        "hv_db": -14.44,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.8116,
+        "open water": 1.0228,
+        "water under vegetation": 0.2708
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_034_028_A_024_2005_DHDH_A_20261026T031154_20261026T031229_P05036_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-10-26T03:11:54.000000000",
+      "pass_direction": "Ascending",
+      "track": 28,
+      "frame": 24,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_034_028_A_024_2005_DHDH_A_20261026T031154_20261026T031229_P05036_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_034_028_A_024_2005_DHDH_A_20261026T031154_20261026T031229_P05036_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -13.56,
+        "hv_db": -18.29,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.9428,
+        "open water": 0.9624,
+        "water under vegetation": 0.2
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_034_065_D_066_2005_DHDH_A_20261028T171143_20261028T171218_P05036_N_F_J_001",
+      "aoi_id": "srebarna",
+      "acquired_at": "2026-10-28T17:11:43.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": "overlays/srebarna/NISAR_L2_PR_GCOV_034_065_D_066_2005_DHDH_A_20261028T171143_20261028T171218_P05036_N_F_J_001.png",
+      "radar": "radar/srebarna/NISAR_L2_PR_GCOV_034_065_D_066_2005_DHDH_A_20261028T171143_20261028T171218_P05036_N_F_J_001.jpg",
+      "thresholds_db": {
+        "hh_db": -10.76,
+        "hv_db": -14.96,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        27.03,
+        44.08,
+        27.12,
+        44.13
+      ],
+      "areas_km2": {
+        "no data": 34.9268,
+        "land / dry vegetation": 3.7476,
+        "open water": 1.008,
+        "water under vegetation": 0.3496
       },
       "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
       "provenance": "satellite"

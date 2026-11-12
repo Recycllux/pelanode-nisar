@@ -28,6 +28,35 @@ ten scenes it tracks modelled discharge closely (Pearson r = 0.94; open water r 
 not a validated result: both series also follow the season, and denser late-summer reed canopy can weaken the
 double bounce on its own. The 25 September scene is single-pol (HH only) and is skipped.
 
+## Validation
+
+**Sentinel-2 optical check** (`nisar-pipeline optical`). For each NISAR date the clearest Sentinel-2 L2A day
+within 5 days is read straight from the public COG bucket (MNDWI > 0, clouds masked with SCL) on the same grid.
+Open water agrees on 89-94% of the compared pixels; 77-94% of the optical water is found by NISAR and 77-87%
+of NISAR water is confirmed optically. 31 October had no clear optical day.
+Details: `pipeline/data/validation/delta_sentinel2.json`.
+
+**Sentinel-1 radar check** (`nisar-pipeline sentinel1`). C-band VV backscatter (terrain-corrected, Microsoft
+Planetary Computer `sentinel-1-rtc`) from the pass within 3 days of each NISAR date, read windowed at 40 m.
+Because it is radar it works through clouds, so all 10 dates are compared, including 31 October.
+Open water agrees on 83-94% of pixels (median about 0.91). The lowest values are 21 June and 31 October,
+where the C-band threshold sat at its limit. Details: `pipeline/data/validation/delta_sentinel1.json`.
+
+**Second orbit** (`process --track 172 --frame 25 --stats-only`). Track 172 sees the western Delta from another
+geometry. On the 7 scenes that pass QC, water under vegetation falls from 0.84% (8 July) to 0.32-0.47%
+(September/October) of the observed wetland, the same direction as track 100 (1.98% to 0.12-0.19%), though
+flatter. Three scenes (26 June, 13 August, 12 October) are flagged because the HV Otsu threshold hit its limit,
+a sign of wind or rain on the water; they are kept in the file but left out of the trend.
+Details: `pipeline/data/validation/cross_track.json`.
+
+**Srebarna Lake** (30 scenes from 3 orbits, 20 m). The open lake stays near 1.0 km2 all season, in line with
+the emergency pumping that started on 14 July. The water under the reed belt is what drops: from about
+0.25 km2 in June to 0.06-0.09 km2 in late July and August on tracks 28 and 166, and back to 0.2-0.35 km2 by late
+October. Track 65 shows a smaller dip (0.24 to 0.16 km2), another reminder that geometry matters. One scene
+(29 September) is flagged by QC.
+
+Every scene now records `thresholds_db.clamped`, so the app and the analysis can drop unreliable dates.
+
 ## Layout
 
 | Folder | What it is |

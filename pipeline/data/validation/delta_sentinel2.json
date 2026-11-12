@@ -1,0 +1,166 @@
+[
+  {
+    "nisar_date": "2026-06-21",
+    "s2_date": "2026-06-25",
+    "s2_products": [
+      "S2C_35TPK_20260625_1_L2A",
+      "S2C_35TPK_20260625_0_L2A",
+      "S2C_35TPL_20260625_0_L2A",
+      "S2C_35TPL_20260625_1_L2A",
+      "S2C_35TQK_20260625_0_L2A",
+      "S2C_35TQK_20260625_1_L2A",
+      "S2C_35TQL_20260625_0_L2A"
+    ],
+    "compared_km2": 3420.7,
+    "nisar_water_km2": 867.3,
+    "s2_water_km2": 902.7,
+    "agreement": 0.888,
+    "s2_water_found_by_nisar": 0.768,
+    "nisar_water_confirmed_by_s2": 0.8
+  },
+  {
+    "nisar_date": "2026-07-03",
+    "s2_date": "2026-07-05",
+    "s2_products": [
+      "S2C_35TPK_20260705_0_L2A",
+      "S2C_35TPK_20260705_1_L2A",
+      "S2C_35TPL_20260705_1_L2A",
+      "S2C_35TPL_20260705_0_L2A",
+      "S2C_35TQK_20260705_1_L2A",
+      "S2C_35TQK_20260705_0_L2A",
+      "S2C_35TQL_20260705_0_L2A"
+    ],
+    "compared_km2": 3217.5,
+    "nisar_water_km2": 954.8,
+    "s2_water_km2": 850.7,
+    "agreement": 0.934,
+    "s2_water_found_by_nisar": 0.936,
+    "nisar_water_confirmed_by_s2": 0.834
+  },
+  {
+    "nisar_date": "2026-07-15",
+    "s2_date": "2026-07-15",
+    "s2_products": [
+      "S2C_35TPK_20260715_0_L2A",
+      "S2C_35TPK_20260715_1_L2A",
+      "S2C_35TPL_20260715_0_L2A",
+      "S2C_35TQK_20260715_1_L2A",
+      "S2C_35TQK_20260715_0_L2A",
+      "S2C_35TQL_20260715_0_L2A"
+    ],
+    "compared_km2": 3520.3,
+    "nisar_water_km2": 941.2,
+    "s2_water_km2": 909.0,
+    "agreement": 0.935,
+    "s2_water_found_by_nisar": 0.892,
+    "nisar_water_confirmed_by_s2": 0.861
+  },
+  {
+    "nisar_date": "2026-07-27",
+    "s2_date": "2026-07-30",
+    "s2_products": [
+      "S2A_35TPK_20260730_1_L2A",
+      "S2B_35TPK_20260730_0_L2A",
+      "S2A_35TPL_20260730_1_L2A",
+      "S2B_35TPL_20260730_0_L2A",
+      "S2B_35TQK_20260730_0_L2A",
+      "S2B_35TQL_20260730_0_L2A"
+    ],
+    "compared_km2": 3542.6,
+    "nisar_water_km2": 977.9,
+    "s2_water_km2": 913.8,
+    "agreement": 0.944,
+    "s2_water_found_by_nisar": 0.926,
+    "nisar_water_confirmed_by_s2": 0.866
+  },
+  {
+    "nisar_date": "2026-08-20",
+    "s2_date": "2026-08-16",
+    "s2_products": [
+      "S2A_35TPK_20260816_0_L2A",
+      "S2A_35TPL_20260816_0_L2A",
+      "S2B_35TQK_20260816_0_L2A",
+      "S2A_35TQK_20260816_1_L2A",
+      "S2A_35TQL_20260816_1_L2A",
+      "S2B_35TQL_20260816_0_L2A"
+    ],
+    "compared_km2": 3558.0,
+    "nisar_water_km2": 975.3,
+    "s2_water_km2": 907.8,
+    "agreement": 0.938,
+    "s2_water_found_by_nisar": 0.916,
+    "nisar_water_confirmed_by_s2": 0.852
+  },
+  {
+    "nisar_date": "2026-09-01",
+    "s2_date": "2026-09-05",
+    "s2_products": [
+      "S2A_35TPK_20260905_1_L2A",
+      "S2B_35TPK_20260905_0_L2A",
+      "S2A_35TPL_20260905_0_L2A",
+      "S2B_35TQK_20260905_0_L2A",
+      "S2A_35TQK_20260905_1_L2A",
+      "S2A_35TQL_20260905_1_L2A",
+      "S2B_35TQL_20260905_0_L2A"
+    ],
+    "compared_km2": 3558.1,
+    "nisar_water_km2": 955.6,
+    "s2_water_km2": 896.9,
+    "agreement": 0.943,
+    "s2_water_found_by_nisar": 0.92,
+    "nisar_water_confirmed_by_s2": 0.864
+  },
+  {
+    "nisar_date": "2026-09-13",
+    "s2_date": "2026-09-08",
+    "s2_products": [
+      "S2A_35TPK_20260908_1_L2A",
+      "S2B_35TPK_20260908_0_L2A",
+      "S2A_35TPL_20260908_1_L2A",
+      "S2B_35TPL_20260908_0_L2A",
+      "S2B_35TQK_20260908_0_L2A",
+      "S2B_35TQL_20260908_0_L2A"
+    ],
+    "compared_km2": 3375.4,
+    "nisar_water_km2": 1003.3,
+    "s2_water_km2": 891.9,
+    "agreement": 0.922,
+    "s2_water_found_by_nisar": 0.914,
+    "nisar_water_confirmed_by_s2": 0.813
+  },
+  {
+    "nisar_date": "2026-10-07",
+    "s2_date": "2026-10-03",
+    "s2_products": [
+      "S2C_35TPK_20261003_0_L2A",
+      "S2C_35TPL_20261003_0_L2A",
+      "S2C_35TQK_20261003_0_L2A",
+      "S2C_35TQL_20261003_0_L2A"
+    ],
+    "compared_km2": 3558.0,
+    "nisar_water_km2": 929.3,
+    "s2_water_km2": 900.2,
+    "agreement": 0.941,
+    "s2_water_found_by_nisar": 0.901,
+    "nisar_water_confirmed_by_s2": 0.872
+  },
+  {
+    "nisar_date": "2026-10-19",
+    "s2_date": "2026-10-15",
+    "s2_products": [
+      "S2B_35TPK_20261015_0_L2A",
+      "S2A_35TPK_20261015_1_L2A",
+      "S2A_35TPL_20261015_0_L2A",
+      "S2B_35TQK_20261015_0_L2A",
+      "S2A_35TQK_20261015_1_L2A",
+      "S2A_35TQL_20261015_1_L2A",
+      "S2B_35TQL_20261015_0_L2A"
+    ],
+    "compared_km2": 1609.9,
+    "nisar_water_km2": 285.2,
+    "s2_water_km2": 247.8,
+    "agreement": 0.942,
+    "s2_water_found_by_nisar": 0.888,
+    "nisar_water_confirmed_by_s2": 0.772
+  }
+]

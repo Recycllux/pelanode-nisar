@@ -85,8 +85,14 @@ def classify(hh: np.ndarray, hv: np.ndarray, domain: np.ndarray | None = None, t
     if domain is not None:
         valid &= domain
 
-    t_hh = float(np.clip(otsu(hh_db[valid]), *t.hh_range)) if valid.any() else t.hh_range[0]
-    t_hv = float(np.clip(otsu(hv_db[valid]), *t.hv_range)) if valid.any() else t.hv_range[0]
+    raw_hh = otsu(hh_db[valid]) if valid.any() else t.hh_range[0]
+    raw_hv = otsu(hv_db[valid]) if valid.any() else t.hv_range[0]
+    t_hh = float(np.clip(raw_hh, *t.hh_range))
+    t_hv = float(np.clip(raw_hv, *t.hv_range))
+    # A threshold pushed to its limit means the histogram was not two-peaked
+    # (wind, rain, wet soil), so the scene is flagged instead of trusted blindly.
+    clamped = [n for n, raw, (lo, hi) in (("hh", raw_hh, t.hh_range), ("hv", raw_hv, t.hv_range))
+               if not lo < raw < hi]
 
     classes = np.full(hh.shape, NODATA, dtype=np.uint8)
     classes[valid] = LAND
@@ -95,7 +101,8 @@ def classify(hh: np.ndarray, hv: np.ndarray, domain: np.ndarray | None = None, t
         flooded = valid & ~open_water & (hh_db > t.flooded_veg_hh_db)
     classes[open_water] = OPEN_WATER
     classes[flooded] = FLOODED_VEGETATION
-    return Result(classes, {"hh_db": round(t_hh, 2), "hv_db": round(t_hv, 2), "flooded_veg_hh_db": t.flooded_veg_hh_db})
+    return Result(classes, {"hh_db": round(t_hh, 2), "hv_db": round(t_hv, 2), "flooded_veg_hh_db": t.flooded_veg_hh_db,
+                            "clamped": clamped})
 
 
 def class_areas_km2(classes: np.ndarray, pixel_area_m2: float) -> dict[str, float]:

@@ -69,6 +69,13 @@ def sea_mask(water: np.ndarray, erode_px: int = 25, grow_px: int = 40) -> np.nda
     return ndimage.binary_dilation(sea, iterations=grow_px, mask=water)
 
 
+def domain_lonlat(wc: np.ndarray):
+    """Wetland domain and reference water (both minus the sea) on WorldCover's own lon/lat grid."""
+    water = wc == WATER
+    sea = sea_mask(water)
+    return (water | (wc == WETLAND)) & ~sea, water & ~sea
+
+
 def domain_on_grid(wc: np.ndarray, origin, x: np.ndarray, y: np.ndarray, epsg: int):
     """Map the WorldCover wetland domain onto a projected grid (pixel-centre x, y)."""
     w, n, res = origin
