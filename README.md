@@ -1,1 +1,77 @@
-# pelanode-nisar
+# PelaNode NISAR: the Delta that shrinks and refills
+
+2026 NASA Space Apps Challenge entry, built on the PelaNode river-intelligence work from the EIT Water hackathon.
+
+In summer 2026 the lower Danube fell to record lows: navigation stopped near Ruse, Srebarna Lake declared an
+emergency, and Cernavoda shut a reactor. This app uses NASA-ISRO **NISAR L-band radar** to map how much of the
+Danube Delta was under water, scene by scene, from June to November 2026, and sets it against river flow.
+
+L-band matters here because it passes through reed and forest canopy. It maps two classes:
+
+- **open water**: dark in both HH and HV (the radar pulse reflects away)
+- **water under vegetation**: very bright in HH (double bounce off water and stems), which optical satellites and C-band radar mostly miss
+
+## First results (Danube Delta, NISAR track 100 ascending, 10 scenes)
+
+| Date | Open water | Water under vegetation | GloFAS discharge at Tulcea |
+| --- | --- | --- | --- |
+| 2026-06-21 | 892 km² | 165 km² | 5,082 m³/s |
+| 2026-07-03 | 1,038 km² | 71 km² | 4,113 m³/s |
+| 2026-07-15 | 953 km² | 33 km² | 3,398 m³/s |
+| 2026-07-27 | 983 km² | 16 km² | 3,085 m³/s |
+| 2026-08-20 | 980 km² | 6 km² | 2,029 m³/s |
+| 2026-09-01 to 2026-10-31 | 919–1,030 km² | 4–7 km² | 2,088–2,480 m³/s |
+
+Lakes and channels hold steady (about ±7 %), but water standing under reed and flooded forest, which only
+L-band sees, falls about 25-fold as the river drops, and has not come back by the end of October. Across the
+ten scenes it tracks modelled discharge closely (Pearson r = 0.94; open water r = -0.17). This is a hypothesis,
+not a validated result: both series also follow the season, and denser late-summer reed canopy can weaken the
+double bounce on its own. The 25 September scene is single-pol (HH only) and is skipped.
+
+## Layout
+
+| Folder | What it is |
+| --- | --- |
+| `pipeline/` | Python. Finds NISAR GCOV scenes on ASF, reads only the AOI window, classifies water, writes small PNG overlays and area statistics. Also pulls modelled daily discharge from GloFAS. |
+| `web/` | Static site (Vite + TypeScript + Leaflet, about 46 kB gzipped JS). Reads `web/public/data/*.json`; no server. |
+| `web/public/data/aois.json` | Study areas, shared by the pipeline and the web app. |
+| `web/public/data/story.json` | Dated 2026 drought events with their news sources. |
+
+## Efficiency
+
+The heavy work runs once, offline. A NISAR GCOV frame is several GB, but the pipeline reads only the rows and
+columns that cover the study area, and the browser receives one compressed PNG per scene plus a few kB of JSON.
+The site is static and can be hosted for free on GitHub Pages.
+
+## Run it
+
+```bash
+# pipeline
+cd pipeline && pip install -e ".[search,glofas,dev]" && pytest -q
+export EARTHDATA_TOKEN=...   # urs.earthdata.nasa.gov -> Generate Token
+export EWDS_API_KEY=...      # ewds.climate.copernicus.eu profile; accept the GloFAS licence once
+# GCOV files are read remotely, window only; nothing large is downloaded.
+nisar-pipeline search  --aoi danube-delta --start 2026-06-17 --end 2026-11-10
+nisar-pipeline process --aoi danube-delta --scenes data/raw/danube-delta_scenes.json --track 100 --frame 24
+nisar-pipeline glofas  --start 2026-06-01 --end 2026-11-10
+
+# web
+cd web && npm install && npm run dev
+```
+
+## Data and provenance
+
+| Data | Source | Label in the app |
+| --- | --- | --- |
+| Water classes | NISAR L2 GCOV, L-band HH/HV, NASA/ISRO via ASF DAAC (PROVISIONAL products from 17 June 2026) | satellite |
+| River discharge | GloFAS v4 historical, intermediate (Copernicus Emergency Management Service) | modelled |
+| Wetland domain | ESA WorldCover 2021 v200 (CC BY 4.0): water and herbaceous wetland, minus the Black Sea | reference |
+| Drought events | BTA, IntelliNews, Insurance Journal (linked per event) | source link |
+
+Known limits: NISAR has no data from 27 July to 10 August 2026, during the drought peak. Thresholds are set per
+scene by Otsu's method inside the wetland domain; on 3 July they recover 87 % of WorldCover 2021 water. Nothing
+has been checked in the field yet.
+
+## Licence
+
+MIT. NISAR data: NASA/ISRO, open. GloFAS: Copernicus licence. Basemap: OpenStreetMap contributors.

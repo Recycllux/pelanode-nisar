@@ -1,0 +1,31 @@
+[project]
+name = "nisar-pipeline"
+version = "0.1.0"
+description = "Turns NISAR L-band GCOV scenes into small water maps and area statistics for the pelanode-nisar web app"
+requires-python = ">=3.10"
+dependencies = [
+  "numpy>=1.26",
+  "h5py>=3.10",
+  "pyproj>=3.6",
+  "pillow>=10.0",
+  "scipy>=1.11",
+  "rasterio>=1.3",
+  "fsspec>=2024.2",
+  "aiohttp>=3.9",
+  "requests>=2.31",
+]
+
+[project.optional-dependencies]
+search = ["asf_search>=8.0"]
+glofas = ["cdsapi>=0.7.4", "xarray>=2024.1", "netCDF4>=1.6"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+nisar-pipeline = "nisar_pipeline.cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["nisar_pipeline"]
