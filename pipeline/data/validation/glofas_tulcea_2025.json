@@ -1,0 +1,617 @@
+{
+ "source": "GloFAS v4 historical (intermediate), Copernicus EMS",
+ "provenance": "modelled",
+ "series": {
+  "TULCEA": [
+   {
+    "date": "2025-06-02",
+    "discharge_m3s": 8271.0
+   },
+   {
+    "date": "2025-06-03",
+    "discharge_m3s": 8173.8
+   },
+   {
+    "date": "2025-06-04",
+    "discharge_m3s": 7958.1
+   },
+   {
+    "date": "2025-06-05",
+    "discharge_m3s": 7730.2
+   },
+   {
+    "date": "2025-06-06",
+    "discharge_m3s": 7554.2
+   },
+   {
+    "date": "2025-06-07",
+    "discharge_m3s": 7424.9
+   },
+   {
+    "date": "2025-06-08",
+    "discharge_m3s": 7296.2
+   },
+   {
+    "date": "2025-06-09",
+    "discharge_m3s": 7128.7
+   },
+   {
+    "date": "2025-06-10",
+    "discharge_m3s": 6917.6
+   },
+   {
+    "date": "2025-06-11",
+    "discharge_m3s": 6690.8
+   },
+   {
+    "date": "2025-06-12",
+    "discharge_m3s": 6493.7
+   },
+   {
+    "date": "2025-06-13",
+    "discharge_m3s": 6333.2
+   },
+   {
+    "date": "2025-06-14",
+    "discharge_m3s": 6188.4
+   },
+   {
+    "date": "2025-06-15",
+    "discharge_m3s": 6030.8
+   },
+   {
+    "date": "2025-06-16",
+    "discharge_m3s": 5857.0
+   },
+   {
+    "date": "2025-06-17",
+    "discharge_m3s": 5684.1
+   },
+   {
+    "date": "2025-06-18",
+    "discharge_m3s": 5531.7
+   },
+   {
+    "date": "2025-06-19",
+    "discharge_m3s": 5399.7
+   },
+   {
+    "date": "2025-06-20",
+    "discharge_m3s": 5261.3
+   },
+   {
+    "date": "2025-06-21",
+    "discharge_m3s": 5100.8
+   },
+   {
+    "date": "2025-06-22",
+    "discharge_m3s": 4913.5
+   },
+   {
+    "date": "2025-06-23",
+    "discharge_m3s": 4710.8
+   },
+   {
+    "date": "2025-06-24",
+    "discharge_m3s": 4514.0
+   },
+   {
+    "date": "2025-06-25",
+    "discharge_m3s": 4338.3
+   },
+   {
+    "date": "2025-06-26",
+    "discharge_m3s": 4196.8
+   },
+   {
+    "date": "2025-06-27",
+    "discharge_m3s": 4097.8
+   },
+   {
+    "date": "2025-06-28",
+    "discharge_m3s": 4031.5
+   },
+   {
+    "date": "2025-06-29",
+    "discharge_m3s": 3977.5
+   },
+   {
+    "date": "2025-06-30",
+    "discharge_m3s": 3909.7
+   },
+   {
+    "date": "2025-07-01",
+    "discharge_m3s": 3830.7
+   },
+   {
+    "date": "2025-07-02",
+    "discharge_m3s": 3749.6
+   },
+   {
+    "date": "2025-07-03",
+    "discharge_m3s": 3703.1
+   },
+   {
+    "date": "2025-07-04",
+    "discharge_m3s": 3684.4
+   },
+   {
+    "date": "2025-07-05",
+    "discharge_m3s": 3658.9
+   },
+   {
+    "date": "2025-07-06",
+    "discharge_m3s": 3568.6
+   },
+   {
+    "date": "2025-07-07",
+    "discharge_m3s": 3359.5
+   },
+   {
+    "date": "2025-07-08",
+    "discharge_m3s": 3134.5
+   },
+   {
+    "date": "2025-07-09",
+    "discharge_m3s": 2984.8
+   },
+   {
+    "date": "2025-07-10",
+    "discharge_m3s": 2914.3
+   },
+   {
+    "date": "2025-07-11",
+    "discharge_m3s": 2885.2
+   },
+   {
+    "date": "2025-07-12",
+    "discharge_m3s": 2852.7
+   },
+   {
+    "date": "2025-07-13",
+    "discharge_m3s": 2826.8
+   },
+   {
+    "date": "2025-07-14",
+    "discharge_m3s": 2815.9
+   },
+   {
+    "date": "2025-07-15",
+    "discharge_m3s": 2848.8
+   },
+   {
+    "date": "2025-07-16",
+    "discharge_m3s": 2944.2
+   },
+   {
+    "date": "2025-07-17",
+    "discharge_m3s": 3152.5
+   },
+   {
+    "date": "2025-07-18",
+    "discharge_m3s": 3456.2
+   },
+   {
+    "date": "2025-07-19",
+    "discharge_m3s": 3718.9
+   },
+   {
+    "date": "2025-07-20",
+    "discharge_m3s": 3945.3
+   },
+   {
+    "date": "2025-07-21",
+    "discharge_m3s": 4268.2
+   },
+   {
+    "date": "2025-07-22",
+    "discharge_m3s": 4561.5
+   },
+   {
+    "date": "2025-07-23",
+    "discharge_m3s": 4646.9
+   },
+   {
+    "date": "2025-07-24",
+    "discharge_m3s": 4577.7
+   },
+   {
+    "date": "2025-07-25",
+    "discharge_m3s": 4456.0
+   },
+   {
+    "date": "2025-07-26",
+    "discharge_m3s": 4333.5
+   },
+   {
+    "date": "2025-07-27",
+    "discharge_m3s": 4231.8
+   },
+   {
+    "date": "2025-07-28",
+    "discharge_m3s": 4162.7
+   },
+   {
+    "date": "2025-07-29",
+    "discharge_m3s": 4117.1
+   },
+   {
+    "date": "2025-07-30",
+    "discharge_m3s": 4087.3
+   },
+   {
+    "date": "2025-07-31",
+    "discharge_m3s": 4091.3
+   },
+   {
+    "date": "2025-08-01",
+    "discharge_m3s": 4128.2
+   },
+   {
+    "date": "2025-08-02",
+    "discharge_m3s": 4165.0
+   },
+   {
+    "date": "2025-08-03",
+    "discharge_m3s": 4205.5
+   },
+   {
+    "date": "2025-08-04",
+    "discharge_m3s": 4291.2
+   },
+   {
+    "date": "2025-08-05",
+    "discharge_m3s": 4477.3
+   },
+   {
+    "date": "2025-08-06",
+    "discharge_m3s": 4822.1
+   },
+   {
+    "date": "2025-08-07",
+    "discharge_m3s": 5290.0
+   },
+   {
+    "date": "2025-08-08",
+    "discharge_m3s": 5712.2
+   },
+   {
+    "date": "2025-08-09",
+    "discharge_m3s": 5918.2
+   },
+   {
+    "date": "2025-08-10",
+    "discharge_m3s": 5952.2
+   },
+   {
+    "date": "2025-08-11",
+    "discharge_m3s": 5917.6
+   },
+   {
+    "date": "2025-08-12",
+    "discharge_m3s": 5861.2
+   },
+   {
+    "date": "2025-08-13",
+    "discharge_m3s": 5789.0
+   },
+   {
+    "date": "2025-08-14",
+    "discharge_m3s": 5695.8
+   },
+   {
+    "date": "2025-08-15",
+    "discharge_m3s": 5563.8
+   },
+   {
+    "date": "2025-08-16",
+    "discharge_m3s": 5385.9
+   },
+   {
+    "date": "2025-08-17",
+    "discharge_m3s": 5169.4
+   },
+   {
+    "date": "2025-08-18",
+    "discharge_m3s": 4929.5
+   },
+   {
+    "date": "2025-08-19",
+    "discharge_m3s": 4681.2
+   },
+   {
+    "date": "2025-08-20",
+    "discharge_m3s": 4438.0
+   },
+   {
+    "date": "2025-08-21",
+    "discharge_m3s": 4221.1
+   },
+   {
+    "date": "2025-08-22",
+    "discharge_m3s": 4032.2
+   },
+   {
+    "date": "2025-08-23",
+    "discharge_m3s": 3864.0
+   },
+   {
+    "date": "2025-08-24",
+    "discharge_m3s": 3751.8
+   },
+   {
+    "date": "2025-08-25",
+    "discharge_m3s": 3716.6
+   },
+   {
+    "date": "2025-08-26",
+    "discharge_m3s": 3710.7
+   },
+   {
+    "date": "2025-08-27",
+    "discharge_m3s": 3665.8
+   },
+   {
+    "date": "2025-08-28",
+    "discharge_m3s": 3511.4
+   },
+   {
+    "date": "2025-08-29",
+    "discharge_m3s": 3324.6
+   },
+   {
+    "date": "2025-08-30",
+    "discharge_m3s": 3247.8
+   },
+   {
+    "date": "2025-08-31",
+    "discharge_m3s": 3325.8
+   },
+   {
+    "date": "2025-09-01",
+    "discharge_m3s": 3496.2
+   },
+   {
+    "date": "2025-09-02",
+    "discharge_m3s": 3604.0
+   },
+   {
+    "date": "2025-09-03",
+    "discharge_m3s": 3639.7
+   },
+   {
+    "date": "2025-09-04",
+    "discharge_m3s": 3657.3
+   },
+   {
+    "date": "2025-09-05",
+    "discharge_m3s": 3679.2
+   },
+   {
+    "date": "2025-09-06",
+    "discharge_m3s": 3689.0
+   },
+   {
+    "date": "2025-09-07",
+    "discharge_m3s": 3669.7
+   },
+   {
+    "date": "2025-09-08",
+    "discharge_m3s": 3647.2
+   },
+   {
+    "date": "2025-09-09",
+    "discharge_m3s": 3638.0
+   },
+   {
+    "date": "2025-09-10",
+    "discharge_m3s": 3630.9
+   },
+   {
+    "date": "2025-09-11",
+    "discharge_m3s": 3632.4
+   },
+   {
+    "date": "2025-09-12",
+    "discharge_m3s": 3656.1
+   },
+   {
+    "date": "2025-09-13",
+    "discharge_m3s": 3699.4
+   },
+   {
+    "date": "2025-09-14",
+    "discharge_m3s": 3748.8
+   },
+   {
+    "date": "2025-09-15",
+    "discharge_m3s": 3825.4
+   },
+   {
+    "date": "2025-09-16",
+    "discharge_m3s": 3874.6
+   },
+   {
+    "date": "2025-09-17",
+    "discharge_m3s": 3869.3
+   },
+   {
+    "date": "2025-09-18",
+    "discharge_m3s": 3865.5
+   },
+   {
+    "date": "2025-09-19",
+    "discharge_m3s": 3878.3
+   },
+   {
+    "date": "2025-09-20",
+    "discharge_m3s": 3909.9
+   },
+   {
+    "date": "2025-09-21",
+    "discharge_m3s": 3974.4
+   },
+   {
+    "date": "2025-09-22",
+    "discharge_m3s": 4082.6
+   },
+   {
+    "date": "2025-09-23",
+    "discharge_m3s": 4221.9
+   },
+   {
+    "date": "2025-09-24",
+    "discharge_m3s": 4364.5
+   },
+   {
+    "date": "2025-09-25",
+    "discharge_m3s": 4487.3
+   },
+   {
+    "date": "2025-09-26",
+    "discharge_m3s": 4569.4
+   },
+   {
+    "date": "2025-09-27",
+    "discharge_m3s": 4595.9
+   },
+   {
+    "date": "2025-09-28",
+    "discharge_m3s": 4566.9
+   },
+   {
+    "date": "2025-09-29",
+    "discharge_m3s": 4482.4
+   },
+   {
+    "date": "2025-09-30",
+    "discharge_m3s": 4349.3
+   },
+   {
+    "date": "2025-10-01",
+    "discharge_m3s": 4188.2
+   },
+   {
+    "date": "2025-10-02",
+    "discharge_m3s": 4025.9
+   },
+   {
+    "date": "2025-10-03",
+    "discharge_m3s": 3881.2
+   },
+   {
+    "date": "2025-10-04",
+    "discharge_m3s": 3793.2
+   },
+   {
+    "date": "2025-10-05",
+    "discharge_m3s": 3919.8
+   },
+   {
+    "date": "2025-10-06",
+    "discharge_m3s": 4323.6
+   },
+   {
+    "date": "2025-10-07",
+    "discharge_m3s": 4747.4
+   },
+   {
+    "date": "2025-10-08",
+    "discharge_m3s": 5404.0
+   },
+   {
+    "date": "2025-10-09",
+    "discharge_m3s": 6160.4
+   },
+   {
+    "date": "2025-10-10",
+    "discharge_m3s": 6464.7
+   },
+   {
+    "date": "2025-10-11",
+    "discharge_m3s": 6347.3
+   },
+   {
+    "date": "2025-10-12",
+    "discharge_m3s": 6037.5
+   },
+   {
+    "date": "2025-10-13",
+    "discharge_m3s": 5716.1
+   },
+   {
+    "date": "2025-10-14",
+    "discharge_m3s": 5438.6
+   },
+   {
+    "date": "2025-10-15",
+    "discharge_m3s": 5202.8
+   },
+   {
+    "date": "2025-10-16",
+    "discharge_m3s": 5019.9
+   },
+   {
+    "date": "2025-10-17",
+    "discharge_m3s": 4906.9
+   },
+   {
+    "date": "2025-10-18",
+    "discharge_m3s": 4847.4
+   },
+   {
+    "date": "2025-10-19",
+    "discharge_m3s": 4792.0
+   },
+   {
+    "date": "2025-10-20",
+    "discharge_m3s": 4702.1
+   },
+   {
+    "date": "2025-10-21",
+    "discharge_m3s": 4569.5
+   },
+   {
+    "date": "2025-10-22",
+    "discharge_m3s": 4404.8
+   },
+   {
+    "date": "2025-10-23",
+    "discharge_m3s": 4221.2
+   },
+   {
+    "date": "2025-10-24",
+    "discharge_m3s": 4032.9
+   },
+   {
+    "date": "2025-10-25",
+    "discharge_m3s": 3874.5
+   },
+   {
+    "date": "2025-10-26",
+    "discharge_m3s": 3785.8
+   },
+   {
+    "date": "2025-10-27",
+    "discharge_m3s": 3751.1
+   },
+   {
+    "date": "2025-10-28",
+    "discharge_m3s": 3701.3
+   },
+   {
+    "date": "2025-10-29",
+    "discharge_m3s": 3540.0
+   },
+   {
+    "date": "2025-10-30",
+    "discharge_m3s": 3345.8
+   },
+   {
+    "date": "2025-10-31",
+    "discharge_m3s": 3252.6
+   }
+  ]
+ },
+ "note": "Reference year for the Sentinel-1 seasonal check; same GloFAS cell as discharge.json."
+}

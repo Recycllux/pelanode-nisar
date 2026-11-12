@@ -57,6 +57,35 @@ October. Track 65 shows a smaller dip (0.24 to 0.16 km2), another reminder that 
 
 Every scene now records `thresholds_db.clamped`, so the app and the analysis can drop unreliable dates.
 
+**Season or drought? Sentinel-1 reference year** (`pipeline/scripts/s1_season.py`). NISAR has no 2025 data, so
+2025 comes from Sentinel-1 instead. Every Sentinel-1 pass from June to October in 2025 and 2026 (4 relative
+orbits, 204 passes, 80 m) is read inside the pixels NISAR mapped as water under vegetation on 21 June 2026.
+The indicator is the share of those pixels with bright C-band VV (> -6 dB, double bounce).
+GloFAS gives 3,700-4,400 m³/s at Tulcea for July-October 2025 and 2,100-2,500 m³/s in 2026, so 2025 works as a
+year without the drought.
+
+| Ascending orbit | Year | June | July | August | September | October |
+| --- | --- | --- | --- | --- | --- | --- |
+| 160 | 2025 | 2.1% | 0.9% | 0.7% | 0.6% | 0.6% |
+| 160 | 2026 | 6.1% | 1.1% | 0.8% | 0.7% | 0.6% |
+| 58 | 2025 | 2.2% | 0.7% | 0.6% | 0.5% | 0.5% |
+| 58 | 2026 | 4.7% | 0.9% | 0.7% | 0.6% | 0.6% |
+
+What this says:
+
+- **There is a seasonal drop.** In 2025 the bright share falls about 3-fold from June to August even though the
+  river stays high. Part of the NISAR decline is therefore likely reed growth, not only drought.
+- **2026 starts higher and falls further** (6-8-fold). June 2026 is brighter than June 2025 although discharge
+  was lower (median 4,950 versus 5,860 m³/s), so the C-band signal does not simply follow the river.
+- **C-band cannot settle it.** From August on both years look the same in C-band despite twice the flow in
+  2025. C-band (5.6 cm) is blocked by dense summer reed, which is exactly why L-band is needed.
+  The two descending orbits (36, 138) are noisier and show no clear pattern. Raw rows:
+  `pipeline/data/validation/delta_s1_season.json`, discharge `pipeline/data/validation/glofas_tulcea_2025.json`.
+
+So the drought link stays a hypothesis: NISAR's 25-fold drop is most likely season plus drought. The clean
+test needs an L-band reference year (NISAR in 2027), the November refill scenes, or water depth measured
+in the reed beds, which is the job a floating PelaNode probe is built for.
+
 ## Layout
 
 | Folder | What it is |
