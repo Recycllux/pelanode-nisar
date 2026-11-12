@@ -43,10 +43,12 @@ Open water agrees on 83-94% of pixels (median about 0.91). The lowest values are
 where the C-band threshold sat at its limit. Details: `pipeline/data/validation/delta_sentinel1.json`.
 
 **Second orbit** (`process --track 172 --frame 25 --stats-only`). Track 172 sees the western Delta from another
-geometry. On the 7 scenes that pass QC, water under vegetation falls from 0.84% (8 July) to 0.32-0.47%
-(September/October) of the observed wetland, the same direction as track 100 (1.98% to 0.12-0.19%), though
+geometry. On the 8 scenes that pass QC, water under vegetation falls from 0.84% (8 July) to 0.32-0.47%
+(September to 5 November) of the observed wetland, the same direction as track 100 (1.98% to 0.12-0.19%), though
 flatter. Three scenes (26 June, 13 August, 12 October) are flagged because the HV Otsu threshold hit its limit,
 a sign of wind or rain on the water; they are kept in the file but left out of the trend.
+The first November scene (5 November, 0.44%) shows no refill yet. GloFAS discharge at Tulcea only starts
+to rise after it (2,720 m³/s on 4 November, 3,570 m³/s on 7 November), so the next passes are the ones to watch.
 Details: `pipeline/data/validation/cross_track.json`.
 
 **Srebarna Lake** (30 scenes from 3 orbits, 20 m). The open lake stays near 1.0 km2 all season, in line with

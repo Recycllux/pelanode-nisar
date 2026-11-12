@@ -168,6 +168,14 @@
       "flooded_veg_pct": 0.37,
       "open_water_pct": 22.8,
       "qc_clamped": []
+    },
+    {
+      "date": "2026-11-05",
+      "track": 172,
+      "observed_km2": 480.5,
+      "flooded_veg_pct": 0.44,
+      "open_water_pct": 28.7,
+      "qc_clamped": []
     }
   ]
 }

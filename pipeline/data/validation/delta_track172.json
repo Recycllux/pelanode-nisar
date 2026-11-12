@@ -305,6 +305,36 @@
       },
       "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
       "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_034_172_A_025_2005_DHDH_A_20261105T025553_20261105T025624_P05036_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-11-05T02:55:53.000000000",
+      "pass_direction": "Ascending",
+      "track": 172,
+      "frame": 25,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -13.56,
+        "hv_db": -17.24,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": []
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 6013.93,
+        "land / dry vegetation": 340.5596,
+        "open water": 137.7972,
+        "water under vegetation": 2.1132
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "provenance": "satellite"
     }
   ]
 }
