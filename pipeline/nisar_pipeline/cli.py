@@ -5,6 +5,7 @@
   nisar-pipeline glofas  --start 2026-06-01 --end 2026-11-10
 """
 import argparse
+import time
 from datetime import date
 from pathlib import Path
 
@@ -64,10 +65,18 @@ def cmd_process(a):
         if scene_id in done:
             print(f"{scene_id}: already processed, skipping")
             continue
-        try:
-            win = read_window(open_remote(src) if remote else src, aoi.bounds)
-        except MissingPolarization as e:
-            print(f"{scene_id}: skipped, {e}", flush=True)
+        win = None
+        for attempt in range(3):  # remote reads can drop; retry, then move on
+            try:
+                win = read_window(open_remote(src) if remote else src, aoi.bounds)
+                break
+            except MissingPolarization as e:
+                print(f"{scene_id}: skipped, {e}", flush=True)
+                break
+            except OSError as e:
+                print(f"{scene_id}: read failed ({e.__class__.__name__}), attempt {attempt + 1}/3", flush=True)
+                time.sleep(10 * (attempt + 1))
+        if win is None:
             continue
         if wc is None:
             wc = read_worldcover(aoi.bounds)
@@ -119,6 +128,39 @@ def cmd_optical(a):
     write_report(rows, Path(a.out))
 
 
+def cmd_sentinel1(a):
+    import json
+    from datetime import date, timedelta
+
+    from .export import lonlat_grid
+    from .optical import domain_on_lonlat, nisar_vs, write_report
+    from .sentinel1 import _token, best_pass, s1_water, search, vv_db
+
+    aoi = AOIS[a.aoi]
+    scenes = [s for s in json.loads((WEB_DATA / "manifest.json").read_text())["scenes"] if s["aoi_id"] == aoi.aoi_id]
+    days = sorted(date.fromisoformat(s["acquired_at"][:10]) for s in scenes)
+    feats = search(aoi.bounds, days[0] - timedelta(a.days), days[-1] + timedelta(a.days))
+    token = _token()
+    lons, lats = lonlat_grid(aoi.bounds, a.deg_per_px)
+    domain = domain_on_lonlat(aoi, lons, lats)
+    rows = []
+    for s in scenes:
+        nisar_day = date.fromisoformat(s["acquired_at"][:10])
+        pick = best_pass(feats, nisar_day, a.days, aoi, token)
+        if not pick or pick["cover"] < a.min_cover:
+            print(f"{nisar_day}: no Sentinel-1 pass within {a.days} days", flush=True)
+            continue
+        vv = vv_db(pick["hrefs"], token, lons, lats, 40.0)
+        water, valid, t, clamped = s1_water(vv, domain)
+        res = nisar_vs(WEB_DATA / s["overlay"], water, valid, aoi, a.deg_per_px, "s1")
+        day, orbit, state = pick["key"]
+        row = {"nisar_date": str(nisar_day), "s1_date": str(day), "s1_relative_orbit": orbit, "s1_pass": state,
+               "s1_vv_threshold_db": t, "s1_threshold_clamped": clamped, "s1_cover": pick["cover"], **res}
+        rows.append(row)
+        print(json.dumps(row), flush=True)
+    write_report(rows, Path(a.out))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="nisar-pipeline")
     sub = p.add_subparsers(required=True)
@@ -156,6 +198,14 @@ def main(argv=None):
     o.add_argument("--deg-per-px", type=float, default=0.0005)
     o.add_argument("--out", required=True)
     o.set_defaults(fn=cmd_optical)
+
+    s1 = sub.add_parser("sentinel1", help="cross-check NISAR open water with Sentinel-1 VV")
+    s1.add_argument("--aoi", choices=AOIS, required=True)
+    s1.add_argument("--days", type=int, default=3)
+    s1.add_argument("--min-cover", type=float, default=0.6)
+    s1.add_argument("--deg-per-px", type=float, default=0.0005)
+    s1.add_argument("--out", required=True)
+    s1.set_defaults(fn=cmd_sentinel1)
 
     a = p.parse_args(argv)
     a.fn(a)

@@ -36,6 +36,12 @@ Open water agrees on 89-94% of the compared pixels; 77-94% of the optical water 
 of NISAR water is confirmed optically. 31 October had no clear optical day.
 Details: `pipeline/data/validation/delta_sentinel2.json`.
 
+**Sentinel-1 radar check** (`nisar-pipeline sentinel1`). C-band VV backscatter (terrain-corrected, Microsoft
+Planetary Computer `sentinel-1-rtc`) from the pass within 3 days of each NISAR date, read windowed at 40 m.
+Because it is radar it works through clouds, so all 10 dates are compared, including 31 October.
+Open water agrees on 83-94% of pixels (median about 0.91). The lowest values are 21 June and 31 October,
+where the C-band threshold sat at its limit. Details: `pipeline/data/validation/delta_sentinel1.json`.
+
 **Second orbit** (`process --track 172 --frame 25 --stats-only`). Track 172 sees the western Delta from another
 geometry. On the 7 scenes that pass QC, water under vegetation falls from 0.84% (8 July) to 0.32-0.47%
 (September/October) of the observed wetland, the same direction as track 100 (1.98% to 0.12-0.19%), though

@@ -50,11 +50,16 @@ def _href(pid: str, asset: str) -> str:
 
 
 def read_on_lonlat(pid: str, asset: str, lons, lats, res_m: float = 20.0):
-    """Sample one band onto the lon/lat grid (nearest), reading only the covering window."""
+    """Sample one Sentinel-2 band onto the lon/lat grid."""
+    return read_href_on_lonlat(_href(pid, asset), lons, lats, res_m)
+
+
+def read_href_on_lonlat(href: str, lons, lats, res_m: float = 20.0):
+    """Sample a COG onto the lon/lat grid (nearest), reading only the covering window."""
     import rasterio
     from rasterio.windows import from_bounds
 
-    with rasterio.open("/vsicurl/" + _href(pid, asset)) as src:
+    with rasterio.open("/vsicurl/" + href) as src:
         lon2, lat2 = np.meshgrid(lons, lats)
         tx, ty = Transformer.from_crs(4326, src.crs.to_epsg(), always_xy=True).transform(lon2, lat2)
         b = src.bounds
@@ -93,29 +98,39 @@ def s2_water(products: list[str], lons, lats):
     return water, valid
 
 
-def compare(nisar_png: Path, s2_products: list[str], aoi, deg_per_px: float):
+def nisar_vs(nisar_png: Path, water, valid, aoi, deg_per_px: float, other: str = "s2"):
+    """Pixel agreement of NISAR open water with another water mask on the overlay grid, inside the wetland domain."""
     lons, lats = lonlat_grid(aoi.bounds, deg_per_px)
     nisar = np.array(Image.open(nisar_png))  # palette indices = class codes
-    wc, (w, n, res) = read_worldcover(aoi.bounds)
-    dom_ll, _ = domain_lonlat(wc)
-    lon2, lat2 = np.meshgrid(lons, lats)
-    c = np.floor((lon2 - w) / res).astype(np.int64).clip(0, wc.shape[1] - 1)
-    r = np.floor((n - lat2) / res).astype(np.int64).clip(0, wc.shape[0] - 1)
-    domain = dom_ll[r, c]
-    s2w, s2v = s2_water(s2_products, lons, lats)
-    m = domain & s2v & (nisar > 0)
+    domain = domain_on_lonlat(aoi, lons, lats)
+    m = domain & valid & (nisar > 0)
     nw = (nisar == OPEN_WATER) & m
-    ow = s2w & m
+    ow = water & m
     px_km2 = (deg_per_px * 111.32) ** 2 * np.cos(np.radians(lats.mean()))
     both = (nw & ow).sum()
     return {
         "compared_km2": round(float(m.sum() * px_km2), 1),
         "nisar_water_km2": round(float(nw.sum() * px_km2), 1),
-        "s2_water_km2": round(float(ow.sum() * px_km2), 1),
+        f"{other}_water_km2": round(float(ow.sum() * px_km2), 1),
         "agreement": round(float(((nw == ow) & m).sum() / max(m.sum(), 1)), 3),
-        "s2_water_found_by_nisar": round(float(both / max(ow.sum(), 1)), 3),
-        "nisar_water_confirmed_by_s2": round(float(both / max(nw.sum(), 1)), 3),
+        f"{other}_water_found_by_nisar": round(float(both / max(ow.sum(), 1)), 3),
+        f"nisar_water_confirmed_by_{other}": round(float(both / max(nw.sum(), 1)), 3),
     }
+
+
+def domain_on_lonlat(aoi, lons, lats):
+    """WorldCover wetland domain (Black Sea removed) sampled on the lon/lat grid."""
+    wc, (w, n, res) = read_worldcover(aoi.bounds)
+    dom_ll, _ = domain_lonlat(wc)
+    lon2, lat2 = np.meshgrid(lons, lats)
+    c = np.floor((lon2 - w) / res).astype(np.int64).clip(0, wc.shape[1] - 1)
+    r = np.floor((n - lat2) / res).astype(np.int64).clip(0, wc.shape[0] - 1)
+    return dom_ll[r, c]
+
+
+def compare(nisar_png: Path, s2_products: list[str], aoi, deg_per_px: float):
+    lons, lats = lonlat_grid(aoi.bounds, deg_per_px)
+    return nisar_vs(nisar_png, *s2_water(s2_products, lons, lats), aoi, deg_per_px, "s2")
 
 
 def best_s2_day(tiles: list[str], around: date, days: int = 5, aoi=None, deg_per_px=0.002):
