@@ -7,6 +7,7 @@ import type { Aoi, Scene } from "./types";
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
+const km2 = (v: number) => v.toFixed(v < 10 ? 2 : 1);
 const { aois, scenes: allScenes, discharge, story } = await loadAll();
 
 const map = L.map("map", { zoomControl: true, preferCanvas: true });
@@ -89,14 +90,18 @@ function showScene(i: number) {
   info.innerHTML = `<h2>${current.name}</h2>
     <p class="note">${current.note}</p>
     <dl>
-      <dt>Open water</dt><dd>${w.open.toFixed(1)} km²</dd>
-      <dt>Water under vegetation</dt><dd>${w.flooded.toFixed(1)} km²</dd>
+      <dt>Open water</dt><dd>${km2(w.open)} km²</dd>
+      <dt>Water under vegetation</dt><dd>${km2(w.flooded)} km²</dd>
       <dt>Change since first scene</dt><dd>${ch == null ? "–" : `${ch > 0 ? "+" : ""}${ch.toFixed(1)} %`}</dd>
       <dt>River discharge</dt><dd>${q == null ? "–" : `${Math.round(q)} m³/s <span class="chip modelled">modelled</span>`}</dd>
     </dl>
     <p class="src"><span class="chip satellite">satellite</span> ${s.source}, track ${s.track ?? "?"}, frame ${s.frame ?? "?"}${
       s.thresholds_db ? `. Water if HH &lt; ${s.thresholds_db.hh_db} dB and HV &lt; ${s.thresholds_db.hv_db} dB` : ""
-    }</p>`;
+    }</p>${
+      s.thresholds_db?.clamped?.length
+        ? `<p class="qc">Quality flag: the ${s.thresholds_db.clamped.join("/").toUpperCase()} threshold hit its limit (wind or rain on the water likely). Treat this date with caution.</p>`
+        : ""
+    }`;
   for (const m of ["flooded", "open"] as const) renderChart($(`chart-${m}`), m, scenes, series, story, index, showScene);
 }
 

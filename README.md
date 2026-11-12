@@ -49,6 +49,12 @@ flatter. Three scenes (26 June, 13 August, 12 October) are flagged because the H
 a sign of wind or rain on the water; they are kept in the file but left out of the trend.
 Details: `pipeline/data/validation/cross_track.json`.
 
+**Srebarna Lake** (30 scenes from 3 orbits, 20 m). The open lake stays near 1.0 km2 all season, in line with
+the emergency pumping that started on 14 July. The water under the reed belt is what drops: from about
+0.25 km2 in June to 0.06-0.09 km2 in late July and August on tracks 28 and 166, and back to 0.2-0.35 km2 by late
+October. Track 65 shows a smaller dip (0.24 to 0.16 km2), another reminder that geometry matters. One scene
+(29 September) is flagged by QC.
+
 Every scene now records `thresholds_db.clamped`, so the app and the analysis can drop unreliable dates.
 
 ## Layout
