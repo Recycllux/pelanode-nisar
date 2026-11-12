@@ -66,7 +66,9 @@ def river_cell(values: np.ndarray, lats: np.ndarray, lons: np.ndarray, lat: floa
     """
     lat2, lon2 = np.meshgrid(lats, lons, indexing="ij")
     near = (np.abs(lat2 - lat) <= radius) & (np.abs(lon2 - lon) <= radius)
-    mean = np.where(near, np.nanmean(values, axis=0), -np.inf)
+    with np.errstate(all="ignore"):
+        cell_mean = np.nanmean(np.where(np.isfinite(values), values, np.nan), axis=0)
+    mean = np.where(near & np.isfinite(cell_mean), cell_mean, -np.inf)
     return np.unravel_index(int(np.argmax(mean)), mean.shape)
 
 
