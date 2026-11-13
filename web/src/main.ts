@@ -66,6 +66,14 @@ function setAoi(id: string) {
   showScene(scenes.length - 1);
 }
 
+// NISAR data before the 21 Oct 2026 acquisitions is PROVISIONAL (to be reprocessed in 2027); from then on VALIDATED.
+function maturityChip(s: Scene): string {
+  if (s.maturity === "validated") return ` <span class="chip validated" title="NISAR VALIDATED release (acquisitions from 21 Oct 2026)">validated</span>`;
+  if (s.maturity === "provisional")
+    return ` <span class="chip provisional" title="NISAR PROVISIONAL release: calibration may change when NASA reprocesses it in 2027. Compare with validated dates with care.">provisional</span>`;
+  return "";
+}
+
 function showScene(i: number) {
   overlay?.remove();
   overlay = null;
@@ -95,7 +103,7 @@ function showScene(i: number) {
       <dt>Change since first scene</dt><dd>${ch == null ? "–" : `${ch > 0 ? "+" : ""}${ch.toFixed(1)} %`}</dd>
       <dt>River discharge</dt><dd>${q == null ? "–" : `${Math.round(q)} m³/s <span class="chip modelled">modelled</span>`}</dd>
     </dl>
-    <p class="src"><span class="chip satellite">satellite</span> ${s.source}, track ${s.track ?? "?"}, frame ${s.frame ?? "?"}${
+    <p class="src"><span class="chip satellite">satellite</span>${maturityChip(s)} ${s.source}, track ${s.track ?? "?"}, frame ${s.frame ?? "?"}${
       s.thresholds_db ? `. Water if HH &lt; ${s.thresholds_db.hh_db} dB and HV &lt; ${s.thresholds_db.hv_db} dB` : ""
     }</p>${
       s.thresholds_db?.clamped?.length

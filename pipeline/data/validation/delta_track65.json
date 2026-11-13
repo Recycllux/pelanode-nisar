@@ -1,0 +1,730 @@
+{
+  "scenes": [
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_023_065_D_065_2005_DHDH_A_20260618T171113_20260618T171148_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-06-18T17:11:13.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 65,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -9.36,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 4953.7916,
+        "land / dry vegetation": 1148.6728,
+        "open water": 23.1696,
+        "water under vegetation": 85.8856
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_024_065_D_065_2005_DHDH_A_20260630T171112_20260630T171147_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-06-30T17:11:12.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 65,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -9.01,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 5085.9116,
+        "land / dry vegetation": 1088.1164,
+        "open water": 8.0504,
+        "water under vegetation": 29.4412
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_025_065_D_065_2005_DHDH_A_20260712T171111_20260712T171146_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-07-12T17:11:11.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 65,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -9.71,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 5210.7748,
+        "land / dry vegetation": 914.3412,
+        "open water": 73.1664,
+        "water under vegetation": 13.2372
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_026_065_D_065_2005_DHDH_A_20260724T171110_20260724T171146_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-07-24T17:11:10.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 65,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -9.89,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 5022.3948,
+        "land / dry vegetation": 1173.0192,
+        "open water": 8.4668,
+        "water under vegetation": 7.6388
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_028_065_D_065_2005_DHDH_A_20260817T171109_20260817T171144_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-08-17T17:11:09.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 65,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -10.24,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 5307.47,
+        "land / dry vegetation": 902.2984,
+        "open water": 0.6496,
+        "water under vegetation": 1.1016
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_029_065_D_065_2005_DHDH_A_20260829T171109_20260829T171144_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-08-29T17:11:09.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 65,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -10.76,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 5215.4308,
+        "land / dry vegetation": 987.212,
+        "open water": 8.0948,
+        "water under vegetation": 0.782
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_030_065_D_065_2005_DHDH_A_20260910T171109_20260910T171144_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-09-10T17:11:09.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 65,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -10.41,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 5164.7072,
+        "land / dry vegetation": 1034.958,
+        "open water": 10.6804,
+        "water under vegetation": 1.174
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_031_065_D_065_2005_DHDH_A_20260922T171109_20260922T171144_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-09-22T17:11:09.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 65,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -10.76,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 5191.4044,
+        "land / dry vegetation": 1015.3068,
+        "open water": 3.408,
+        "water under vegetation": 1.4004
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_032_065_D_065_2005_DHDH_A_20261004T171109_20261004T171144_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-10-04T17:11:09.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 65,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -10.06,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 5259.858,
+        "land / dry vegetation": 949.674,
+        "open water": 0.8048,
+        "water under vegetation": 1.1828
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_033_065_D_065_2005_DHDH_A_20261016T171109_20261016T171144_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-10-16T17:11:09.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 65,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -10.06,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 5344.8292,
+        "land / dry vegetation": 865.5224,
+        "open water": 0.0204,
+        "water under vegetation": 1.1476
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_034_065_D_065_2005_DHDH_A_20261028T171109_20261028T171144_P05036_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-10-28T17:11:09.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 65,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -9.89,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 5428.5964,
+        "land / dry vegetation": 780.1952,
+        "open water": 0.016,
+        "water under vegetation": 2.712
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "validated",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_023_065_D_066_2005_DHDH_A_20260618T171147_20260618T171222_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-06-18T17:11:47.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -10.24,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 4197.4368,
+        "land / dry vegetation": 2349.8976,
+        "open water": 403.978,
+        "water under vegetation": 152.1268
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_024_065_D_066_2005_DHDH_A_20260630T171146_20260630T171221_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-06-30T17:11:46.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -10.24,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 4099.5624,
+        "land / dry vegetation": 2723.5088,
+        "open water": 202.9224,
+        "water under vegetation": 77.4456
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_025_065_D_066_2005_DHDH_A_20260712T171145_20260712T171220_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-07-12T17:11:45.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -10.41,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 3984.8728,
+        "land / dry vegetation": 2536.9248,
+        "open water": 544.3636,
+        "water under vegetation": 37.278
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_026_065_D_066_2005_DHDH_A_20260724T171145_20260724T171220_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-07-24T17:11:45.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -10.59,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 4147.288,
+        "land / dry vegetation": 2824.0368,
+        "open water": 108.948,
+        "water under vegetation": 23.1664
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_028_065_D_066_2005_DHDH_A_20260817T171143_20260817T171218_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-08-17T17:11:43.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -10.76,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 3903.8344,
+        "land / dry vegetation": 3139.1248,
+        "open water": 50.312,
+        "water under vegetation": 10.168
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_029_065_D_066_2005_DHDH_A_20260829T171143_20260829T171218_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-08-29T17:11:43.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -11.46,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 3980.7228,
+        "land / dry vegetation": 2942.0448,
+        "open water": 174.8992,
+        "water under vegetation": 5.7724
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_030_065_D_066_2005_DHDH_A_20260910T171143_20260910T171218_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-09-10T17:11:43.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -10.94,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 4028.858,
+        "land / dry vegetation": 2864.5408,
+        "open water": 203.3812,
+        "water under vegetation": 6.6592
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_031_065_D_066_2005_DHDH_A_20260922T171143_20260922T171218_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-09-22T17:11:43.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -11.46,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 4003.232,
+        "land / dry vegetation": 2797.6372,
+        "open water": 296.3908,
+        "water under vegetation": 6.1792
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_032_065_D_066_2005_DHDH_A_20261004T171143_20261004T171218_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-10-04T17:11:43.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -10.94,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 3941.7964,
+        "land / dry vegetation": 3031.396,
+        "open water": 123.288,
+        "water under vegetation": 6.9588
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_033_065_D_066_2005_DHDH_A_20261016T171143_20261016T171218_P05023_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-10-16T17:11:43.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -10.59,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 3876.2708,
+        "land / dry vegetation": 3197.032,
+        "open water": 22.5544,
+        "water under vegetation": 7.582
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
+      "provenance": "satellite"
+    },
+    {
+      "scene_id": "NISAR_L2_PR_GCOV_034_065_D_066_2005_DHDH_A_20261028T171143_20261028T171218_P05036_N_F_J_001",
+      "aoi_id": "danube-delta",
+      "acquired_at": "2026-10-28T17:11:43.000000000",
+      "pass_direction": "Descending",
+      "track": 65,
+      "frame": 66,
+      "overlay": null,
+      "radar": null,
+      "thresholds_db": {
+        "hh_db": -10.41,
+        "hv_db": -14.0,
+        "flooded_veg_hh_db": -4.0,
+        "clamped": [
+          "hv"
+        ]
+      },
+      "bounds": [
+        28.65,
+        44.75,
+        29.75,
+        45.45
+      ],
+      "areas_km2": {
+        "no data": 3806.3892,
+        "land / dry vegetation": 3252.9232,
+        "open water": 35.1912,
+        "water under vegetation": 8.9356
+      },
+      "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "validated",
+      "provenance": "satellite"
+    }
+  ]
+}

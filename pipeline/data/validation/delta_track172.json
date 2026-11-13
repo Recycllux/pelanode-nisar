@@ -30,6 +30,7 @@
         "water under vegetation": 26.056
       },
       "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
       "provenance": "satellite"
     },
     {
@@ -60,6 +61,7 @@
         "water under vegetation": 8.134
       },
       "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
       "provenance": "satellite"
     },
     {
@@ -90,6 +92,7 @@
         "water under vegetation": 4.2456
       },
       "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
       "provenance": "satellite"
     },
     {
@@ -122,6 +125,7 @@
         "water under vegetation": 14.6288
       },
       "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
       "provenance": "satellite"
     },
     {
@@ -152,6 +156,7 @@
         "water under vegetation": 2.3456
       },
       "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
       "provenance": "satellite"
     },
     {
@@ -182,6 +187,7 @@
         "water under vegetation": 2.7728
       },
       "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
       "provenance": "satellite"
     },
     {
@@ -212,6 +218,7 @@
         "water under vegetation": 2.9988
       },
       "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
       "provenance": "satellite"
     },
     {
@@ -242,6 +249,7 @@
         "water under vegetation": 2.4644
       },
       "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
       "provenance": "satellite"
     },
     {
@@ -274,6 +282,7 @@
         "water under vegetation": 79.7544
       },
       "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "provisional",
       "provenance": "satellite"
     },
     {
@@ -304,6 +313,7 @@
         "water under vegetation": 2.4484
       },
       "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "validated",
       "provenance": "satellite"
     },
     {
@@ -334,6 +344,7 @@
         "water under vegetation": 2.1132
       },
       "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+      "maturity": "validated",
       "provenance": "satellite"
     }
   ]

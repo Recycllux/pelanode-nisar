@@ -1,5 +1,6 @@
 """Resample a class raster to a lon/lat PNG overlay and record it in the web manifest."""
 import json
+import re
 from pathlib import Path
 
 import numpy as np
@@ -65,6 +66,19 @@ def write_radar_jpg(hh_lonlat_db: np.ndarray, path: Path, lo: float = -25.0, hi:
     Image.fromarray((v * 255).astype(np.uint8), "L").save(path, quality=70, optimize=True)
 
 
+# NISAR composite release IDs (CRID) from P05036 on are VALIDATED (released 6 Nov 2026, acquisitions from
+# 21 Oct 2026). Earlier CRIDs such as P05023 are PROVISIONAL and will be superseded by a 2027 reprocessing.
+# Source: NISAR Data User Guide, https://nisar-docs.asf.alaska.edu/availability-overview
+FIRST_VALIDATED_CRID = 5036
+
+
+def maturity(scene_id: str) -> str:
+    m = re.search(r"_P(\d{5})_", scene_id)
+    if not m:
+        return "unknown"
+    return "validated" if int(m.group(1)) >= FIRST_VALIDATED_CRID else "provisional"
+
+
 def scene_record(scene_id, aoi, window, classes, png_rel, thresholds=None, radar_rel=None):
     masked = np.where(aoi_mask(window.x, window.y, window.epsg, aoi.bounds), classes, NODATA)
     return {
@@ -80,6 +94,7 @@ def scene_record(scene_id, aoi, window, classes, png_rel, thresholds=None, radar
         "bounds": list(aoi.bounds),
         "areas_km2": class_areas_km2(masked.astype(np.uint8), window.pixel_area_m2),
         "source": "NISAR L2 GCOV (L-band, HH/HV), NASA/ISRO via ASF DAAC",
+        "maturity": maturity(scene_id),
         "provenance": "satellite",
     }
 
