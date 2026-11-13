@@ -153,3 +153,22 @@ def test_maturity_from_crid():
     assert maturity("NISAR_L2_PR_GCOV_033_100_A_024_2005_DHDH_A_20261019T030332_20261019T030409_P05023_N_F_J_001") == "provisional"
     assert maturity("NISAR_L2_PR_GCOV_034_100_A_024_2005_DHDH_A_20261031T030332_20261031T030409_P05036_N_F_J_001") == "validated"
     assert maturity("not-a-nisar-id") == "unknown"
+
+
+def test_opera_best_pass_keeps_latest_production():
+    from datetime import date, datetime
+
+    from nisar_pipeline.opera import best_pass
+
+    def g(tile, sensed, produced):
+        return {"tile": tile, "href": f"{tile}{produced}", "title": "", "sensed": datetime.fromisoformat(sensed),
+                "produced": datetime.fromisoformat(produced)}
+
+    gs = [g("35TPK", "2026-07-03T15:59:32", "2026-07-14T08:00:00"),
+          g("35TPK", "2026-07-03T15:59:32", "2026-07-17T10:00:00"),
+          g("35TPL", "2026-07-03T16:00:03", "2026-07-13T22:00:00"),
+          g("35TPK", "2026-07-07T04:20:48", "2026-07-19T20:00:00")]
+    day, picked = best_pass(gs, date(2026, 7, 3), 3)
+    assert day == date(2026, 7, 3)
+    assert sorted(p["href"] for p in picked) == ["35TPK2026-07-17T10:00:00", "35TPL2026-07-13T22:00:00"]
+    assert best_pass(gs, date(2026, 8, 1), 3) is None

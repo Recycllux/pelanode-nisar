@@ -54,12 +54,12 @@ def read_on_lonlat(pid: str, asset: str, lons, lats, res_m: float = 20.0):
     return read_href_on_lonlat(_href(pid, asset), lons, lats, res_m)
 
 
-def read_href_on_lonlat(href: str, lons, lats, res_m: float = 20.0):
-    """Sample a COG onto the lon/lat grid (nearest), reading only the covering window."""
+def read_href_on_lonlat(href: str, lons, lats, res_m: float = 20.0, local: bool = False):
+    """Sample a COG (URL, or a local file with local=True) onto the lon/lat grid (nearest), reading only the covering window."""
     import rasterio
     from rasterio.windows import from_bounds
 
-    with rasterio.open("/vsicurl/" + href) as src:
+    with rasterio.open(href if local else "/vsicurl/" + href) as src:
         lon2, lat2 = np.meshgrid(lons, lats)
         tx, ty = Transformer.from_crs(4326, src.crs.to_epsg(), always_xy=True).transform(lon2, lat2)
         b = src.bounds
