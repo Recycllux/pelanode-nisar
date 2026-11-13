@@ -51,6 +51,21 @@ The first November scene (5 November, 0.44%) shows no refill yet. GloFAS dischar
 to rise after it (2,720 m³/s on 4 November, 3,570 m³/s on 7 November), so the next passes are the ones to watch.
 Details: `pipeline/data/validation/cross_track.json`.
 
+**Third orbit, descending** (`process --track 65 --frame 66 --stats-only`, 13 November). Track 65 passes over
+the Delta in the evening (about 20:11 local time), from the opposite side, and covers about 2,900-3,300 km2 of the
+AOI. Its open water is not usable: the HV Otsu threshold hits its limit on all 11 scenes and open water jumps
+between 1% and 17% of the observed area (track 100 holds steady at 25-29%), most likely wind roughening the
+water. Water under vegetation, which does not depend on that threshold, tells the same story as track 100: 5.23%
+(18 June), 2.58%, 1.20%, 0.78%, 0.32% (17 August), then 0.18-0.27% to 28 October. Paired with the track 100 pass
+three days later, the two orbits agree with r = 0.998 (10 pairs). The decline is therefore not an artefact of one
+viewing geometry. Track 65 is kept as a cross-check, not on the map. Details: `pipeline/data/validation/cross_track.json`
+and `pipeline/data/validation/delta_track65.json`.
+
+**Data maturity.** NISAR data acquired before 21 October 2026 is a PROVISIONAL release (CRID P05023), to be
+reprocessed in 2027; from 21 October it is VALIDATED (CRID P05036). Each scene now records `maturity`, and the
+app shows it next to the source, so the 31 October Delta scene and the late-October Srebarna scenes are marked
+validated and the rest provisional. Source: NISAR Data User Guide, https://nisar-docs.asf.alaska.edu/.
+
 **Srebarna Lake** (30 scenes from 3 orbits, 20 m). The open lake stays near 1.0 km2 all season, in line with
 the emergency pumping that started on 14 July. The water under the reed belt is what drops: from about
 0.25 km2 in June to 0.06-0.09 km2 in late July and August on tracks 28 and 166, and back to 0.2-0.35 km2 by late

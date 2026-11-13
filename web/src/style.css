@@ -36,6 +36,7 @@ dt { color: var(--muted); } dd { margin: 0; font-variant-numeric: tabular-nums; 
 .note, .src, .about p, .empty { color: var(--muted); margin: 6px 0; }
 .chip { font-size: 11px; padding: 1px 6px; border-radius: 999px; border: 1px solid currentColor; }
 .chip.modelled { color: var(--q); } .chip.satellite { color: var(--open); }
+.chip.provisional { color: var(--muted); border-style: dashed; } .chip.validated { color: var(--flooded); }
 h2.sub { margin-top: 12px; }
 #chart-open svg, #chart-flooded svg { width: 100%; height: auto; display: block; }
 [id^="chart-"] .open { fill: var(--open); } [id^="chart-"] .flooded { fill: var(--flooded); }

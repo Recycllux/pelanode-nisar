@@ -1,5 +1,5 @@
 {
-  "note": "Share of the observed wetland area per scene. Track 172 sees only the western part of the Delta (about 500-970 km2 of the AOI per scene), so percentages, not km2, are compared. Scenes whose Otsu threshold hit its clamp limit are flagged (qc_clamped) and left out of the trend.",
+  "note": "Share of the observed wetland area per scene. Track 172 sees only the western part of the Delta (about 500-970 km2 of the AOI per scene), so percentages, not km2, are compared. Scenes whose Otsu threshold hit its clamp limit are flagged (qc_clamped) and left out of the trend. Track 65 (descending, evening pass) was added on 13 Nov 2026: its HV threshold hits the clamp on every scene, so its open water is not trusted; only its water-under-vegetation share is compared, as an independent check of the trend.",
   "track_100_frame_24": [
     {
       "date": "2026-06-21",
@@ -176,6 +176,252 @@
       "flooded_veg_pct": 0.44,
       "open_water_pct": 28.7,
       "qc_clamped": []
+    }
+  ],
+  "track_65_frame_66": [
+    {
+      "date": "2026-06-18",
+      "track": 65,
+      "frame": 66,
+      "observed_km2": 2906.0,
+      "flooded_veg_pct": 5.23,
+      "open_water_pct": 13.9,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-06-30",
+      "track": 65,
+      "frame": 66,
+      "observed_km2": 3003.9,
+      "flooded_veg_pct": 2.58,
+      "open_water_pct": 6.8,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-07-12",
+      "track": 65,
+      "frame": 66,
+      "observed_km2": 3118.6,
+      "flooded_veg_pct": 1.2,
+      "open_water_pct": 17.5,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-07-24",
+      "track": 65,
+      "frame": 66,
+      "observed_km2": 2956.2,
+      "flooded_veg_pct": 0.78,
+      "open_water_pct": 3.7,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-08-17",
+      "track": 65,
+      "frame": 66,
+      "observed_km2": 3199.6,
+      "flooded_veg_pct": 0.32,
+      "open_water_pct": 1.6,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-08-29",
+      "track": 65,
+      "frame": 66,
+      "observed_km2": 3122.7,
+      "flooded_veg_pct": 0.18,
+      "open_water_pct": 5.6,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-09-10",
+      "track": 65,
+      "frame": 66,
+      "observed_km2": 3074.6,
+      "flooded_veg_pct": 0.22,
+      "open_water_pct": 6.6,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-09-22",
+      "track": 65,
+      "frame": 66,
+      "observed_km2": 3100.2,
+      "flooded_veg_pct": 0.2,
+      "open_water_pct": 9.6,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-10-04",
+      "track": 65,
+      "frame": 66,
+      "observed_km2": 3161.6,
+      "flooded_veg_pct": 0.22,
+      "open_water_pct": 3.9,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-10-16",
+      "track": 65,
+      "frame": 66,
+      "observed_km2": 3227.2,
+      "flooded_veg_pct": 0.23,
+      "open_water_pct": 0.7,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "track": 65,
+      "frame": 66,
+      "observed_km2": 3297.1,
+      "flooded_veg_pct": 0.27,
+      "open_water_pct": 1.1,
+      "qc_clamped": [
+        "hv"
+      ]
+    }
+  ],
+  "track_65_frame_65": [
+    {
+      "date": "2026-06-18",
+      "track": 65,
+      "frame": 65,
+      "observed_km2": 1257.7,
+      "flooded_veg_pct": 6.83,
+      "open_water_pct": 1.8,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-06-30",
+      "track": 65,
+      "frame": 65,
+      "observed_km2": 1125.6,
+      "flooded_veg_pct": 2.62,
+      "open_water_pct": 0.7,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-07-12",
+      "track": 65,
+      "frame": 65,
+      "observed_km2": 1000.7,
+      "flooded_veg_pct": 1.32,
+      "open_water_pct": 7.3,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-07-24",
+      "track": 65,
+      "frame": 65,
+      "observed_km2": 1189.1,
+      "flooded_veg_pct": 0.64,
+      "open_water_pct": 0.7,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-08-17",
+      "track": 65,
+      "frame": 65,
+      "observed_km2": 904.0,
+      "flooded_veg_pct": 0.12,
+      "open_water_pct": 0.1,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-08-29",
+      "track": 65,
+      "frame": 65,
+      "observed_km2": 996.1,
+      "flooded_veg_pct": 0.08,
+      "open_water_pct": 0.8,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-09-10",
+      "track": 65,
+      "frame": 65,
+      "observed_km2": 1046.8,
+      "flooded_veg_pct": 0.11,
+      "open_water_pct": 1.0,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-09-22",
+      "track": 65,
+      "frame": 65,
+      "observed_km2": 1020.1,
+      "flooded_veg_pct": 0.14,
+      "open_water_pct": 0.3,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-10-04",
+      "track": 65,
+      "frame": 65,
+      "observed_km2": 951.7,
+      "flooded_veg_pct": 0.12,
+      "open_water_pct": 0.1,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-10-16",
+      "track": 65,
+      "frame": 65,
+      "observed_km2": 866.7,
+      "flooded_veg_pct": 0.13,
+      "open_water_pct": 0.0,
+      "qc_clamped": [
+        "hv"
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "track": 65,
+      "frame": 65,
+      "observed_km2": 782.9,
+      "flooded_veg_pct": 0.35,
+      "open_water_pct": 0.0,
+      "qc_clamped": [
+        "hv"
+      ]
     }
   ]
 }

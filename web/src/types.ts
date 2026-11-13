@@ -21,6 +21,7 @@ export interface Scene {
   bounds: Bounds;
   areas_km2: Record<string, number>;
   source: string;
+  maturity?: "provisional" | "validated" | "unknown";
   provenance: "satellite";
 }
 

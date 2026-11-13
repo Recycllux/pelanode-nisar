@@ -145,3 +145,11 @@ def test_clamped_threshold_is_flagged():
     bright = 10 ** (rng.normal(-5.0, 0.5, (40, 40)) / 10)  # no dark water peak at all
     res = classify(bright, bright, None)
     assert "hh" in res.used["clamped"] and "hv" in res.used["clamped"]
+
+
+def test_maturity_from_crid():
+    from nisar_pipeline.export import maturity
+
+    assert maturity("NISAR_L2_PR_GCOV_033_100_A_024_2005_DHDH_A_20261019T030332_20261019T030409_P05023_N_F_J_001") == "provisional"
+    assert maturity("NISAR_L2_PR_GCOV_034_100_A_024_2005_DHDH_A_20261031T030332_20261031T030409_P05036_N_F_J_001") == "validated"
+    assert maturity("not-a-nisar-id") == "unknown"
