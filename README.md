@@ -42,6 +42,18 @@ Because it is radar it works through clouds, so all 10 dates are compared, inclu
 Open water agrees on 83-94% of pixels (median about 0.91). The lowest values are 21 June and 31 October,
 where the C-band threshold sat at its limit. Details: `pipeline/data/validation/delta_sentinel1.json`.
 
+**NASA OPERA surface water check** (`nisar-pipeline opera`, 13 November). OPERA DSWx-S1 is NASA JPL's own
+surface water map from Sentinel-1 (30 m: not water, open water, inundated vegetation). A NISAR version is planned
+but not yet published. For every NISAR date the Sentinel-1 pass on the same day was available (20 June for
+21 June). On the 9 dates with full coverage, open water agrees on 89-95% of the compared pixels; 80-97% of
+OPERA's open water is found by NISAR and 74-89% of NISAR's open water is confirmed by OPERA. On 7 October
+OPERA covers only 34% of the Delta, so that date is flagged and not counted.
+Water under vegetation does **not** match: only 4-49% of the pixels NISAR maps as water under vegetation are
+water of any kind in OPERA, and OPERA's C-band "inundated vegetation" class shows no clear trend (92-748 km2). This is expected, not a contradiction: NASA's own ARSET
+training (October 2026) notes that the double bounce from flooded vegetation is mostly observable at L-band and
+much less at C-band. It also means NASA's current product cannot validate that class; only the second NISAR orbit
+does. Details: `pipeline/data/validation/delta_opera.json`.
+
 **Second orbit** (`process --track 172 --frame 25 --stats-only`). Track 172 sees the western Delta from another
 geometry. On the 8 scenes that pass QC, water under vegetation falls from 0.84% (8 July) to 0.32-0.47%
 (September to 5 November) of the observed wetland, the same direction as track 100 (1.98% to 0.12-0.19%), though

@@ -161,6 +161,35 @@ def cmd_sentinel1(a):
     write_report(rows, Path(a.out))
 
 
+def cmd_opera(a):
+    import json
+    from datetime import date, timedelta
+
+    from .export import lonlat_grid
+    from .opera import best_pass, compare, dswx_on_lonlat, search
+    from .optical import write_report
+
+    aoi = AOIS[a.aoi]
+    scenes = [s for s in json.loads((WEB_DATA / "manifest.json").read_text())["scenes"] if s["aoi_id"] == aoi.aoi_id]
+    days = sorted(date.fromisoformat(s["acquired_at"][:10]) for s in scenes)
+    granules = search(aoi.bounds, days[0] - timedelta(a.days), days[-1] + timedelta(a.days))
+    lons, lats = lonlat_grid(aoi.bounds, a.deg_per_px)
+    rows = []
+    for s in scenes:
+        nisar_day = date.fromisoformat(s["acquired_at"][:10])
+        pick = best_pass(granules, nisar_day, a.days)
+        if not pick:
+            print(f"{nisar_day}: no OPERA DSWx-S1 within {a.days} days", flush=True)
+            continue
+        day, gs = pick
+        dswx = dswx_on_lonlat(gs, lons, lats, RAW / "opera")
+        row = {"nisar_date": str(nisar_day), "opera_date": str(day),
+               "opera_granules": sorted(g["title"] for g in gs), **compare(WEB_DATA / s["overlay"], dswx, aoi, a.deg_per_px)}
+        rows.append(row)
+        print(json.dumps(row), flush=True)
+    write_report(rows, Path(a.out))
+
+
 def main(argv=None):
     p = argparse.ArgumentParser(prog="nisar-pipeline")
     sub = p.add_subparsers(required=True)
@@ -206,6 +235,13 @@ def main(argv=None):
     s1.add_argument("--deg-per-px", type=float, default=0.0005)
     s1.add_argument("--out", required=True)
     s1.set_defaults(fn=cmd_sentinel1)
+
+    op = sub.add_parser("opera", help="cross-check NISAR with NASA OPERA DSWx-S1 surface water")
+    op.add_argument("--aoi", choices=AOIS, required=True)
+    op.add_argument("--days", type=int, default=3)
+    op.add_argument("--deg-per-px", type=float, default=0.0005)
+    op.add_argument("--out", required=True)
+    op.set_defaults(fn=cmd_opera)
 
     a = p.parse_args(argv)
     a.fn(a)
